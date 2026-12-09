@@ -29,3 +29,5 @@ overlays/*/symbols.txt
 overlays/*/state/
 overlays/*/src/
 overlays/*/BASE
+# The toolset: dc-decomp-kickoff's, at the version in KICKOFF (README, Tools)
+/tools/
