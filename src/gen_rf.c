@@ -33,7 +33,7 @@ int lightSet(int, int, int, int);
 int lightUpdate(int);
 int markerHitSpawn(int, Stk3);
 float mathLerp(float, float, float);
-int memcmp(int, int, int);
+int game_memcmp(int, int, int);
 int miniStart(void);
 int mtxGetWorldPos(int, int, int, int, int);
 int nlCalcPoint(int, int);
@@ -443,7 +443,7 @@ float FUN_8c0ac6ec(int a4, int a5, int a6, int a7, float f4, float f5, float f6)
     L_8C0ACF22:;
     *(unsigned int *)0x8C343D94 = v0_6;
     *(unsigned int *)0x8C287B3C = ((*(int *)0x8C287B3C) | 0x400);
-    v0_6 = (memcmp(0x8C40C2F4, 0x8C343DE4, 0x128)) != 0;
+    v0_6 = (game_memcmp(0x8C40C2F4, 0x8C343DE4, 0x128)) != 0;
     if (v0_6) goto L_8C0ACF44;
     goto L_8C0AD0A6;
     L_8C0ACF44:;

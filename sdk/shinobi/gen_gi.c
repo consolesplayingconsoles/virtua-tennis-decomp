@@ -2,8 +2,8 @@
    to the game or library function at the address, with the arguments in r4-r7 and fr4-fr11 as set. */
 
 int buCalcCRC(int, int);
-int memmove(int, int, int);
-int memset(int, int, int);
+int game_memmove(int, int, int);
+int game_memset(int, int, int);
 int buMakeBackupFileImage(int a4, int a5);
 
 int buMakeBackupFileImage(int a4, int a5)
@@ -50,10 +50,10 @@ int buMakeBackupFileImage(int a4, int a5)
     L_8C1E0750:;
     return R0;
     L_8C1E05C6:;
-    memset(R12, 0x0, 0x60);
-    memset(R12, 0x20, 0x10);
-    memset((R12 + 0x10), 0x20, 0x20);
-    memset((R12 + 0x30), 0x0, 0x10);
+    game_memset(R12, 0x0, 0x60);
+    game_memset(R12, 0x20, 0x10);
+    game_memset((R12 + 0x10), 0x20, 0x20);
+    game_memset((R12 + 0x30), 0x0, 0x10);
     R11 = (0x8C0F7F30);
     R13 = (R12);
     R4 = (0x10);
@@ -125,19 +125,19 @@ int buMakeBackupFileImage(int a4, int a5)
     *(unsigned int *)(((int)stk + 8)) = R5;
     L_8C1E06D8:;
     if ((R9 == 0)) goto L_8C1E06F8;
-    memmove((R12 + 0x60), (*(int *)((R14 + 0x44))), 0x20);
-    memmove(((*(int *)(((int)stk + 4))) + R12), (*(int *)((R14 + 0x48))), R9);
+    game_memmove((R12 + 0x60), (*(int *)((R14 + 0x44))), 0x20);
+    game_memmove(((*(int *)(((int)stk + 4))) + R12), (*(int *)((R14 + 0x48))), R9);
     L_8C1E06F8:;
     if ((R8 == 0)) goto L_8C1E070A;
-    memmove(((*(int *)(((int)stk + 12))) + R12), (*(int *)((R14 + 0x50))), R8);
+    game_memmove(((*(int *)(((int)stk + 12))) + R12), (*(int *)((R14 + 0x50))), R8);
     L_8C1E070A:;
     R0 = (0x5C);
     if (((*(int *)((R14 + 0x5C))) == 0)) goto L_8C1E0720;
-    memmove(((*(int *)(((int)stk + 8))) + R12), (*(int *)((R14 + 0x58))), (*(int *)((R14 + R0))));
+    game_memmove(((*(int *)(((int)stk + 8))) + R12), (*(int *)((R14 + 0x58))), (*(int *)((R14 + R0))));
     L_8C1E0720:;
     R14 = ((0x1FF & R10));
     if (((0x1FF & R10) == 0)) goto L_8C1E0734;
-    memset((R12 + R10), 0x0, (0x200 - R14));
+    game_memset((R12 + R10), 0x0, (0x200 - R14));
     L_8C1E0734:;
     *(unsigned short *)(((0x46 + R13) + 0x0)) = (buCalcCRC(R12, R10));
     if ((R14 == 0)) goto L_8C1E0748;

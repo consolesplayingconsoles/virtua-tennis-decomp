@@ -27,7 +27,7 @@ int kmyQueryFinishDMA(int);
 int kmyRequestCallback(int);
 int kmySetupTA(int);
 int longjmp(int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int nlCalcPoint(int, int);
 int nlCalcVector(int, int);
 int nlInitEvent(void);

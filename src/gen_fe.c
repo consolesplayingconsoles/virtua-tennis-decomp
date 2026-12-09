@@ -8,7 +8,7 @@ int SJRBF_Create(int, int, int);
 int ballBoyPoseRun(int);
 int colliObjEntry(int);
 int colliObjInit(int, int, int, int, int, float);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int motionAdvance(int);
 int mtxGetWorldPos(int, int, int, int, int);
 int mwRnaCreate(int, int, int);

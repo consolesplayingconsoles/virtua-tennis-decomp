@@ -329,8 +329,8 @@ int kmyiCheckNativeHandle(int);
 int kmyiInitializeNativeBuffer(int, int, int, int);
 int make_header(int, int);
 int memcpy2(int, int, int);
-int memmove(int, int, int);
-int memset(int, int, int);
+int game_memmove(int, int, int);
+int game_memset(int, int, int);
 int motionAdvanceSimple(int);
 int motionRoot(int);
 int motionRoot2(int);
@@ -387,7 +387,7 @@ int padDirOn(int, int);
 int pdVmsLcdWrite1(int, int);
 int set_event(int, int);
 int stageTexLoad(void);
-int memcmp(int, int, int);
+int game_memcmp(int, int, int);
 int syBtCfgSet(int);
 int syChainAddHandler(int, int, int, int);
 int syG2DmaResume(int);
@@ -1037,7 +1037,7 @@ void kmyiInitializeInterrupt(int a4)
 
     *(unsigned int *)((a4 + 0x14)) = 0x8C1F5D3C;
     t0 = *(int *)((a4 + 0x8));
-    memset(t0, 0x0, 0x238);
+    game_memset(t0, 0x0, 0x238);
     *(unsigned int *)((t0 + 0x24)) = 0x8C1F5D38;
     *(unsigned int *)((t0 + 0x0)) = 0x20;
     if ((int)0x20 > 0) {

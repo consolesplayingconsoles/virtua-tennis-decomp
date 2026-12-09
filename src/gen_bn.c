@@ -12,7 +12,7 @@ int entryPortAtRound5Clean(int);
 extern int entryPortLeave();
 int fadeStart(int);
 int matchSetSlowMotion(int, float);
-int memmove(int, int, int);
+int game_memmove(int, int, int);
 int miniBallObjSpawn(void);
 int miniBowlingDraw(void);
 int miniBowlingScore(void);

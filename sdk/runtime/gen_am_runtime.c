@@ -14,7 +14,7 @@ int gameMatchSetup(void);
 int kmiSetFogDMA(int, int, int, int);
 int kmyiCheckNativeHandle(int);
 float mathLineY(float, float, float, float, float);
-int memmove(int, int, int);
+int game_memmove(int, int, int);
 int motionBackup(int);
 int motionSetSpeed(int, float);
 int mwRnaErrCallFunc(int, ...);
@@ -71,7 +71,7 @@ int adxf_SetAfsFileInfo(int a4, int a5, int a6);
 int shadowPlayerScale(float f4);
 int shadowBallTrailLen(float f4);
 int nlsndStreamChgVolBias(int a4, int a5);
-float cos(float f4);
+float game_cos(float f4);
 int nlsndStreamChgVol(int a4, int a5, int a6);
 int nlsndStreamChgPan(int a4, int a5, int a6);
 int nlsndStreamTranspose(int a4, int a5);
@@ -106,7 +106,7 @@ int _fmtout_putstr(int a4, int a5, int a6)
 
     t0 = *(int *)((a6 + 0x0));
     if (t0 == 1) {
-        t2 = memmove((*(int *)((a6 + 0x4))), a4, a5);
+        t2 = game_memmove((*(int *)((a6 + 0x4))), a4, a5);
         *(unsigned int *)((a6 + 0x4)) = ((*(int *)((a6 + 0x4))) + a5);
         *(unsigned int *)((a6 + 0x8)) = ((*(int *)((a6 + 0x8))) + a5);
         t20 = t2;
@@ -141,7 +141,7 @@ int _fmtout_putstr(int a4, int a5, int a6)
    the game's table (0x8C108260..), reached without the set-up before it */
 
 
-float cos(float f4)
+float game_cos(float f4)
 {
     int stk[3];
 

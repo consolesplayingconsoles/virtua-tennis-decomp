@@ -18,7 +18,7 @@ int fileLoadStart(int, int, int);
 int get_fat(int, int);
 int kdGetDevice(int);
 int kdGetDeviceInfo(int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 float motionGetFrame(int);
 int nlArcCos(float);
 int nlArcTan2(float, float);

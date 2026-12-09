@@ -8,7 +8,7 @@ int ADXB_GetPcmBuf(int);
 int SJRBF_GetBufPtr(int);
 extern int _builtin_get_imask(void);
 extern void _builtin_set_imask(int);
-int abs(int);
+int game_abs(int);
 int camProject(int, int, Stk3);
 void camWorldToView(Stk4);
 int crowdAnimModel(int, int);

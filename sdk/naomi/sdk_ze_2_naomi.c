@@ -2,7 +2,7 @@
 
 extern void _destructFiber(char *srv, char *fbr);
 extern void buFbrKillFiber(char *srv, int i);
-extern void *memset(void *p, int c, unsigned int n);
+extern void *game_memset(void *p, int c, unsigned int n);
 extern void syMmuDeleteEntry(int e);
 
 extern void mwRnaSetStmHdInfo(int h, int info, int *out);
@@ -13,7 +13,7 @@ extern int gdFsGetDirInfo(int dir, int *info);
 
 extern int gdFsLoadDir(int dir, int buf);
 extern int *mpdrv_get_device(int port);
-extern void *memmove(void *d, void *s, unsigned int n);
+extern void *game_memmove(void *d, void *s, unsigned int n);
 extern void ADXCRS_Lock(void);
 extern void ADXCRS_Unlock(void);
 
@@ -56,7 +56,7 @@ extern int ADXF_Stop(signed char *h);
 extern int syG2Read(unsigned int src, void *dst, int size, int n, int e, int f);
 extern void syRtcDbgWriteLog(int v);
 
-extern int memcmp(void *a, void *b, int n);
+extern int game_memcmp(void *a, void *b, int n);
 extern void ovLibEntryTbl(void *e);
 extern unsigned int fmcalccrc(int n, unsigned char *p);
 extern int mwlSbGetStreamParam(void *h, int item, int x);

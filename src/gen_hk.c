@@ -4,7 +4,7 @@
 typedef struct { int w[3]; } Stk3;
 typedef struct { int w[4]; } Stk4;
 int nlUnitVector(int);
-int abs(int);
+int game_abs(int);
 int camWorldToView(Stk4);
 int effBounceDustSpawn(Stk3, float, float);
 int evBallMarkSpawn(int, Stk3);
@@ -130,7 +130,7 @@ int ballMarkCheck(void)
         if (0.400000006f > u3) {
             t28 = 0x8C084F94;
             if (t2 > 1.5f) {
-                t5 = abs((int)(u3 - (*(float *)0x8C291F28)));
+                t5 = game_abs((int)(u3 - (*(float *)0x8C291F28)));
                 t22 = 0x8C084F9C;
                 if ((float)t5 > 0.5f) {
                     *(Stk3 *)((((int)stk + 44) + 0xC)) = vecMake((*(float *)0x8C291F30), 0.0f, (*(float *)0x8C291F38));
@@ -251,7 +251,7 @@ int screenSphereVisibleRaised(Stk3 s, float f4)
     if (f4 > (*(float *)(((((int)stk + 20) + 0x8) + 0x8)))) {
         { struct mv3 { int w[3]; }; *(struct mv3 *)(((int)stk + 8)) = *(struct mv3 *)((((int)stk + 20) + 0x8)); }
         screenProject((((int)stk + 8) + 0xC), (((int)stk + 8) + 0x10), *(Stk3 *)(((int)stk + 8)));
-        t5 = abs((*(int *)(((int)stk + 20))));
+        t5 = game_abs((*(int *)(((int)stk + 20))));
         u6 = *(float *)(((((int)stk + 20) + 0x8) + 0x8));
         u7 = *(float *)0x8C287A10;
         u8 = (-u6);
@@ -260,7 +260,7 @@ int screenSphereVisibleRaised(Stk3 s, float f4)
         }
         t18 = 0x0;
         if ((((u7 * f4) / u8) + 320.0f) > (float)t5) {
-            t11 = abs((*(int *)(((int)stk + 24))));
+            t11 = game_abs((*(int *)(((int)stk + 24))));
             u12 = *(float *)(((((int)stk + 20) + 0x8) + 0x8));
             u13 = *(float *)0x8C287A10;
             u14 = (-u12);

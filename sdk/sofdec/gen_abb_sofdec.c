@@ -25,7 +25,7 @@ int panelLogoPut(Stk3);
 int resultBoxDraw(int, int, Stk3);
 int resultSideDraw(int, Stk3, float);
 int sprPutAtAlpha(int, Stk3, float);
-int strncpy(int, int, int);
+int game_strncpy(int, int, int);
 Stk3 vecMake(float, float, float);
 int resultDraw(int a4, int a5, int a6, float f4);
 int ADXSTM_OpenFname(int a4, int a5);
@@ -68,7 +68,7 @@ int ADXSTM_OpenFname(int a4, int a5)
         } else {
             t7 = ADXSTMF_Create(t0, 0x0, (*(int *)(((int)stk + 12))), (*(int *)(((int)stk + 16))));
             if (t7 != 0) {
-                strncpy((t7 + 0x40), a4, 0x20);
+                game_strncpy((t7 + 0x40), a4, 0x20);
             }
             t11 = t7;
         }

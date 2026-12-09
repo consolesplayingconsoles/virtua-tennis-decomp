@@ -14,7 +14,7 @@ int charaTexLoad(int, int);
 int fileLoadCloseSlot(int);
 int hudBarDraw(Stk3, float, float);
 int kmyRequestCallback(int, int, int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 float motionGetFrame(int);
 int motionSetFrame(int, float);
 int motionSwitch(int, int, int, int, float);

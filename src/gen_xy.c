@@ -7,7 +7,7 @@ int BupRequestLoad(int, int, int, int);
 int BupRequestSave(int, int, int, int);
 int FUN_8c0a048c(int, int, int, int, float);
 int resetBackColorZ(int, int, int, float);
-int abs(int);
+int game_abs(int);
 int countryStagePut(Stk3, Stk1, float);
 int cpuAimAngleRate(int, int, int, int, int);
 int cpuDblAimRateA(int, int, float, float);
@@ -32,7 +32,7 @@ int fileLoadStart(int, int, int);
 int frameHookNop(void);
 int hudFont2DigitPut(int, Stk3, float);
 int hudSignPut(int, Stk3, float);
-int memmove(int, int, int);
+int game_memmove(int, int, int);
 int nlCloseEvent(int);
 int nlInitEvent(void);
 int nlObjPutTrnsl(int, float);
@@ -755,7 +755,7 @@ int FUN_8c08873a(int a4, float f4)
         t1 = *(int *)((a4 + 0x30));
         u3 = nlSin((unsigned short)(*(short *)((a4 + 0x34))));
         t0 = 0xC8ED268;
-        u0 = ((float)(abs((int)(u3 * 200.0f))) / 512.0f);
+        u0 = ((float)(game_abs((int)(u3 * 200.0f))) / 512.0f);
         u1 = ((float)t1 / 512.0f);
         u2 = 0.96875f;
     }
@@ -1033,7 +1033,7 @@ int FUN_8c0303c0(int a4, int a5, int a6)
                 }
                 t0 = 0x8C2FBE1C;
                 *(unsigned int *)((t0 + 0x0)) = (unsigned char)(*(signed char *)0x8C2FBC7E);
-                memmove(0x8C422048, 0x8C40C308, 0xC);
+                game_memmove(0x8C422048, 0x8C40C308, 0xC);
                 t0 = 0x8C2FBE24;
                 *(unsigned int *)((t0 + 0x0)) = 0x0;
                 *(unsigned int *)0x8C2FBE68 = 0x0;
@@ -1052,7 +1052,7 @@ int FUN_8c0303c0(int a4, int a5, int a6)
                 continue;
             }
             t0 = 0x8C0F7EEC;
-            memmove(0x8C2FBC58, 0x8C40C3DC, 0x40);
+            game_memmove(0x8C2FBC58, 0x8C40C3DC, 0x40);
             t0 = (*(signed char *)0x8C2FBC7C);
             t0 = (unsigned char)t0;
             *(unsigned int *)0x8C2889DC = t0;
@@ -1083,7 +1083,7 @@ int FUN_8c0303c0(int a4, int a5, int a6)
             }
             t0 = 0x8C2FBE1C;
             *(unsigned int *)((t0 + 0x0)) = (unsigned char)(*(signed char *)0x8C2FBC7E);
-            memmove(0x8C422048, 0x8C40C308, 0xC);
+            game_memmove(0x8C422048, 0x8C40C308, 0xC);
             t0 = 0x8C2FBE24;
             *(unsigned int *)((t0 + 0x0)) = 0x0;
             *(unsigned int *)0x8C2FBE68 = 0x0;
@@ -1201,7 +1201,7 @@ int FUN_8c0303c0(int a4, int a5, int a6)
         t75 = (t75 + 0x4);
         *(unsigned int *)((0x8C422048 + t73)) = t74;
     }
-    memmove(0x8C40C3DC, 0x8C2FBC58, 0x40);
+    game_memmove(0x8C40C3DC, 0x8C2FBC58, 0x40);
     BupRequestSave(0x0, 0x8C108280, 0x8C40C2F4, 0x128);
     *(unsigned int *)0x8C2889DC = (unsigned char)(*(signed char *)0x8C2FBC7C);
     *(unsigned int *)0x8C2FBE24 = 0xFFFFFFFF;

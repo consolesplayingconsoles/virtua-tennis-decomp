@@ -16,7 +16,7 @@ extern void _builtin_prefetch(void *);
 extern void _builtin_set_imask(int);
 extern float _builtin_sqrtf(float);
 extern void _builtin_st_ext(float (*)[4]);
-int abs(int);
+int game_abs(int);
 int buFbrWakeupFiber(int, int);
 int buGetFileInfo(int, int, int);
 int camViewToWorld(int, int, int, int, int, Stk3);
@@ -37,7 +37,7 @@ int kmyMemCopy(int, int, int);
 int kmySetSkipCount(int, int);
 int kmytex_ABSalloc(int, int, int, int);
 int kmytex_GetSmallVQprofile(int, int);
-int memmove(int, int, int);
+int game_memmove(int, int, int);
 int mtxGetPos(int, int, int, int);
 int nlChgObjectPolyAttrSub(int, int);
 int nlCloseEvent(int);
@@ -295,7 +295,7 @@ float _app_coss(float f4)
 
 int _pow5(int a4, int a5)
 {
-    return memmove(a5, (((a4 << 2) << 1) + 0x8C12C410), 0x8);
+    return game_memmove(a5, (((a4 << 2) << 1) + 0x8C12C410), 0x8);
 }
 
 

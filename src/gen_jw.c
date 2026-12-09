@@ -11,7 +11,7 @@ int circuitTaskAdd(int, int, int);
 int circuitTaskTrim(int);
 int cursorBoxPut(int, Stk3, float, float, float);
 int gameModeSet(int, int, int);
-int memmove(int, int, int);
+int game_memmove(int, int, int);
 int motionAdvance(int);
 int motionIsEnd(int);
 int motionRootAtFrame(int, int, int, int, int);
@@ -519,7 +519,7 @@ int FUN_8c03504c(int a4)
     v0_5 = (0x2B);
     v0_0 = (0x8C2FBEA4);
     if (((*(signed char *)((v0_1 + v0_5))) == (*(int *)((v0_0 + 0x0))))) goto L_8C0351FA;
-    memmove(0x8C40C3DC, 0x8C2FBC58, 0x40);
+    game_memmove(0x8C40C3DC, 0x8C2FBC58, 0x40);
     BupRequestSave(0x0, 0x8C108280, 0x8C40C2F4, 0x128);
     L_8C0351FA:;
     *(unsigned int *)0x8C287C60 = v0_3;

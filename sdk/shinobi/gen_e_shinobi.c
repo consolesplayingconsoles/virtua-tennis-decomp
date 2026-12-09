@@ -329,8 +329,8 @@ int kmyiCheckNativeHandle(int);
 int kmyiInitializeNativeBuffer(int, int, int, int);
 int make_header(int, int);
 int memcpy2(int, int, int);
-int memmove(int, int, int);
-int memset(int, int, int);
+int game_memmove(int, int, int);
+int game_memset(int, int, int);
 int motionAdvanceSimple(int);
 int motionRoot(int);
 int motionRoot2(int);
@@ -387,7 +387,7 @@ int padDirOn(int, int);
 int pdVmsLcdWrite1(int, int);
 int set_event(int, int);
 int stageTexLoad(void);
-int memcmp(int, int, int);
+int game_memcmp(int, int, int);
 int syBtCfgSet(int);
 int syChainAddHandler(int, int, int, int);
 int syG2DmaResume(int);
@@ -500,12 +500,12 @@ int ovMdlEntryTbl(int a4)
     int t1;
     int t2;
 
-    t0 = memcmp((a4 + 0x30), 0x8C209544, 0x10);
+    t0 = game_memcmp((a4 + 0x30), 0x8C209544, 0x10);
     t5 = 0xFFFFFFFF;
     if (t0 == 0) {
         t1 = 0x1;
         for (;;) {
-            t2 = memcmp((((((t1 << 2) << 2) << 1) + (a4 + 0x20)) + 0x10), 0x8C209554, 0x10);
+            t2 = game_memcmp((((((t1 << 2) << 2) << 1) + (a4 + 0x20)) + 0x10), 0x8C209554, 0x10);
             if (t2 != 0) {
                 ovLibEntryTbl(((((t1 << 2) << 2) << 1) + (a4 + 0x20)));
                 t1 = (t1 + 0x1);
@@ -525,12 +525,12 @@ int ovMdlDeleteTbl(int a4)
     int t1;
     int t2;
 
-    t0 = memcmp((a4 + 0x30), 0x8C209544, 0x10);
+    t0 = game_memcmp((a4 + 0x30), 0x8C209544, 0x10);
     t5 = 0xFFFFFFFF;
     if (t0 == 0) {
         t1 = 0x1;
         for (;;) {
-            t2 = memcmp((((((t1 << 2) << 2) << 1) + (a4 + 0x20)) + 0x10), 0x8C209554, 0x10);
+            t2 = game_memcmp((((((t1 << 2) << 2) << 1) + (a4 + 0x20)) + 0x10), 0x8C209554, 0x10);
             if (t2 != 0) {
                 ovLibDeleteTbl(((((t1 << 2) << 2) << 1) + (a4 + 0x20)));
                 t1 = (t1 + 0x1);
@@ -797,10 +797,10 @@ int init_sub(void)
     *(unsigned int *)0x8C462108 = 0x0;
     *(unsigned int *)0x8C46210C = 0x0;
     *(unsigned int *)0x8C462110 = 0x0;
-    memset(0x8C461E5C, 0x0, 0x38);
-    memset(0x8C461C1C, 0x0, 0x240);
-    memset(0x8C461E9C, 0x0, 0x240);
-    t11 = memset(0x8C461B9C, 0x0, 0x80);
+    game_memset(0x8C461E5C, 0x0, 0x38);
+    game_memset(0x8C461C1C, 0x0, 0x240);
+    game_memset(0x8C461E9C, 0x0, 0x240);
+    t11 = game_memset(0x8C461B9C, 0x0, 0x80);
     return t11;
 }
 

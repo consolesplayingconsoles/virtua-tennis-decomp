@@ -2,7 +2,7 @@
    to the game or library function at the address, with the arguments in r4-r7 and fr4-fr11 as set. */
 
 int ADXERR_CallErrFunc(int, int);
-int abs(int, int);
+int game_abs(int, int);
 int fadeScreenDraw(void);
 int _quick_mvn(void);
 int kmiWriteRegister(int, int);

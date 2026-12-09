@@ -16,8 +16,8 @@ int kmiFLWCTRLStartDisplayEntry(int);
 int kmiFLWCTRLStartRenderEntry(int);
 int kmiGuaranteeFFModeProcessOver(int, int);
 int kmiReadRegister(int);
-int memmove(int, int, int);
-int memset(int, int, int);
+int game_memmove(int, int, int);
+int game_memset(int, int, int);
 int mwRnaErrCallFunc(int, ...);
 int mwRnaGetTransSw(int);
 int mwlRnaAddFlshPos(int);
@@ -140,7 +140,7 @@ int buFbrCreateFiber(int a4, int a5, int a6, int a7)
 
     R1008 = a5;
     R1004 = a6;
-    memset((((int)stk + 4) + 0x8), 0x0, 0x98);
+    game_memset((((int)stk + 4) + 0x8), 0x0, 0x98);
     t1 = *(int *)((a4 + 0x208));
     t14 = 0xFFFFFFFF;
     if ((*(int *)((a4 + 0x20C))) != t1) {
@@ -163,9 +163,9 @@ int buFbrCreateFiber(int a4, int a5, int a6, int a7)
         *(unsigned int *)((t5 + 0x118)) = 0x0;
         *(unsigned int *)((t5 + 0x10)) = 0x0;
         *(unsigned int *)((t5 + 0x11C)) = 0x0;
-        memmove((t5 + 0x18), (0x104 + a4), 0x100);
+        game_memmove((t5 + 0x18), (0x104 + a4), 0x100);
         setjmp((((int)stk + 4) + 0x8));
-        memmove((t5 + 0x18), (((int)stk + 4) + 0x8), 0x100);
+        game_memmove((t5 + 0x18), (((int)stk + 4) + 0x8), 0x100);
         *(unsigned int *)((t5 + 0x18)) = (((((unsigned int)a7 >> 2) - 1) << 2) + (R1004));
         *(unsigned int *)((t5 + 0x20)) = (R1008);
         t14 = t4;

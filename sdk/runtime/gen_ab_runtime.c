@@ -16,8 +16,8 @@ int kmiFLWCTRLStartDisplayEntry(int);
 int kmiFLWCTRLStartRenderEntry(int);
 int kmiGuaranteeFFModeProcessOver(int, int);
 int kmiReadRegister(int);
-int memmove(int, int, int);
-int memset(int, int, int);
+int game_memmove(int, int, int);
+int game_memset(int, int, int);
 int mwRnaErrCallFunc(int, ...);
 int mwRnaGetTransSw(int);
 int mwlRnaAddFlshPos(int);
@@ -73,12 +73,12 @@ int _mult(int a4, int a5, int a6)
 
 
     (*(int *)((int)stk + 8)) = a4;
-    memset(a6, 0x0, 0x10);
+    game_memset(a6, 0x0, 0x10);
     t1 = 0x7;
     for (;;) {
         t15 = (short)t1;
         if ((unsigned char)(*(signed char *)((a5 + (short)t1))) != 0) {
-            memset((((int)stk + 4) + 0x8), 0x0, 0x10);
+            game_memset((((int)stk + 4) + 0x8), 0x0, 0x10);
             t2 = 0x7;
             for (;;) {
                 t6 = *(signed char *)(((short)t2 + ((*(int *)((int)stk + 8)))));
@@ -92,7 +92,7 @@ int _mult(int a4, int a5, int a6)
                 }
             }
             if ((short)t1 == 7) {
-                t13 = (memmove(((short)t1 + a6), ((short)t1 + (((int)stk + 4) + 0x8)), 0x9));
+                t13 = (game_memmove(((short)t1 + a6), ((short)t1 + (((int)stk + 4) + 0x8)), 0x9));
             } else {
                 t13 = (_add(((short)t1 + a6), ((short)t1 + (((int)stk + 4) + 0x8)), 0x9));
             }

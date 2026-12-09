@@ -2454,10 +2454,10 @@ F 8c0f7cf0 188 _quick_mvn
 F 8c0f7dac 84 _quick_odd_mvn
 F 8c0f7e20 56 _slow_mvn
 F 8c0f7e58 74 _slow_strcpy
-F 8c0f7ea8 14 abs
-F 8c0f7eb8 52 memcmp
-F 8c0f7eec 68 memmove
-F 8c0f7f30 24 memset
+F 8c0f7ea8 14 game_abs
+F 8c0f7eb8 52 game_memcmp
+F 8c0f7eec 68 game_memmove
+F 8c0f7f30 24 game_memset
 F 8c0f7f48 168 _slow_strcmp1
 F 8c0f7ff0 30 nlIntrHandlerEOR
 F 8c0f8010 30 nlIntrHandlerEvent900
@@ -2580,9 +2580,9 @@ F 8c0fecd8 516 _fmtout_intcnv
 F 8c0feedc 102 _fmtout_putstr
 F 8c0fef42 16 _fmtout_endstr
 F 8c0fef52 22 _fmtout_outerr
-F 8c0fef68 58 cos
-F 8c0fefb8 16 strlen
-F 8c0fefc8 46 strncpy
+F 8c0fef68 58 game_cos
+F 8c0fefb8 16 game_strlen
+F 8c0fefc8 46 game_strncpy
 F 8c0ff0fc 208 _in_coss
 F 8c0ff1f4 1792 _xtostr
 F 8c0ff8f4 100 _xtostr_rounddigits

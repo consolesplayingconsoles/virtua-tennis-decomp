@@ -24,7 +24,7 @@ int nlSetIntrFunction(int, int);
 int nlSetPalExtMode(int);
 int padInit(void);
 int sndFadeFlagsClear(void);
-int strncpy(int, int, int);
+int game_strncpy(int, int, int);
 int syCblCheck(void);
 int syHwInit(void);
 int syHwInit2(void);

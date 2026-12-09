@@ -4,7 +4,7 @@
 int bcd2bin(int);
 int ndbSum16Check(int, int);
 int kmyGetFrameBufferSize(int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int nlObjPut(int);
 
 

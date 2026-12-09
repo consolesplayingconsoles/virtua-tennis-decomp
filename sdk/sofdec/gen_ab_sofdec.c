@@ -16,8 +16,8 @@ int kmiFLWCTRLStartDisplayEntry(int);
 int kmiFLWCTRLStartRenderEntry(int);
 int kmiGuaranteeFFModeProcessOver(int, int);
 int kmiReadRegister(int);
-int memmove(int, int, int);
-int memset(int, int, int);
+int game_memmove(int, int, int);
+int game_memset(int, int, int);
 int mwRnaErrCallFunc(int, ...);
 int mwRnaGetTransSw(int);
 int mwlRnaAddFlshPos(int);
@@ -98,7 +98,7 @@ int adxsjd_decode_prep(int a4)
                 if ((int)t13 < (int)0x40) {
                     t15 = (*(int *)(((int)stk + 4)));
                 }
-                memmove((a4 + 0x58), (*(int *)(((int)stk + 16))), t15);
+                game_memmove((a4 + 0x58), (*(int *)(((int)stk + 16))), t15);
             }
             SJ_SplitChunk((((int)stk + 4) + 0xC), t7, (((int)stk + 4) + 0xC), (((int)stk + 4) + 0x4));
             t24 = ((int (*)(int, int, int))((*(int *)(((*(int *)((t0 + 0x0))) + 0x20)))))(t0, 0x0, (((int)stk + 4) + 0xC));

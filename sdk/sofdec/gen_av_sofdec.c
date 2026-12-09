@@ -51,7 +51,7 @@ int kmyGetFrameBufferSize(int);
 int kmyReleaseFrameBufferHandle(int);
 int kmyRequestCallback(int);
 int kmytex_VQFreeEntry(int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int nlCalcPoint(int, int);
 int nlDispStripTexOfs(int, int, int);
 int nlDispStripTrnsl(int, int);
@@ -244,7 +244,7 @@ int adxt_stat_prep(int a4)
     L_8C1F147C:;
     t34 = *(int *)((R10 + 0x0));
     t37 = ((int (*)(int, int, int, int))((*(int *)(((*(int *)((t34 + 0x0))) + 0x18)))))(t34, 0x0, R9, (((int)stk + 4) + 0xC));
-    memset((*(int *)(((int)stk + 16))), 0x0, (*(int *)(((int)stk + 20))));
+    game_memset((*(int *)(((int)stk + 16))), 0x0, (*(int *)(((int)stk + 20))));
     t44 = (int)(R13 + 0x1) < (int)R12;
     R0 = ((((int (*)(int, int, int))((*(int *)(((*(int *)((t34 + 0x0))) + 0x20)))))(t34, 0x1, (((int)stk + 4) + 0xC))));
     R10 = ((R10 + 0x4));

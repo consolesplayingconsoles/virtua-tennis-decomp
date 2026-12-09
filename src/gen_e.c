@@ -329,8 +329,8 @@ int kmyiCheckNativeHandle(int);
 int kmyiInitializeNativeBuffer(int, int, int, int);
 int make_header(int, int);
 int memcpy2(int, int, int);
-int memmove(int, int, int);
-int memset(int, int, int);
+int game_memmove(int, int, int);
+int game_memset(int, int, int);
 int motionAdvanceSimple(int);
 int motionRoot(int);
 int motionRoot2(int);
@@ -387,7 +387,7 @@ int padDirOn(int, int);
 int pdVmsLcdWrite1(int, int);
 int set_event(int, int);
 int stageTexLoad(void);
-int memcmp(int, int, int);
+int game_memcmp(int, int, int);
 int syBtCfgSet(int);
 int syChainAddHandler(int, int, int, int);
 int syG2DmaResume(int);
@@ -6570,7 +6570,7 @@ int eepromVmuLoad(int a4)
             t4 = buAnalyzeBackupFileImage((((int)stk + 4) + 0x4), 0x8C41BE14);
             if (t4 == 0) {
                 t5 = *(int *)(((int)stk + 96));
-                memmove(0x8C40C2F4, t5, 0x128);
+                game_memmove(0x8C40C2F4, t5, 0x128);
             }
             t9 = t4;
         }

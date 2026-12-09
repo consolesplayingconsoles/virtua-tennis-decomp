@@ -2,7 +2,7 @@
    to the game or library function at the address, with the arguments in r4-r7 and fr4-fr11 as set. */
 
 int resetBackColorZ(int, int, int);
-int memmove(int, int, int);
+int game_memmove(int, int, int);
 int nlInitEvent(void);
 int padRepeatInit(void);
 int strmBgmPlay(int);
@@ -104,5 +104,5 @@ int shopInit(void)
     *(unsigned int *)0x8C20D15C = v0_0;
     *(unsigned int *)0x8C4220A8 = v0_0;
     *(unsigned int *)0x8C4220AC = v0_0;
-    return memmove(0x8C422048, (v0_3 + 0x14), 0xC);
+    return game_memmove(0x8C422048, (v0_3 + 0x14), 0xC);
 }

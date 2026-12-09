@@ -7,8 +7,8 @@ int _rsft(int, int);
 int _sub(int, int, int, int);
 int emotFaceVtxGet(int, int, int);
 float mathLerp(float, float, float);
-int memmove(int, int, int);
-int memset(int, int, int);
+int game_memmove(int, int, int);
+int game_memset(int, int, int);
 int _div64(int a4, int a5, int a6, int a7);
 int emotFaceMorph(int a4, int a5);
 

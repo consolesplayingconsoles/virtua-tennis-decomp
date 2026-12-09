@@ -38,7 +38,7 @@ int kmyInitializeInterrupt(void);
 int kmyInitializeTA(int);
 int kmyRegisterCallback(int, int, int);
 int kmyRegisterPALEXTCallback(int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int motionRootAtFrame(int, int, int, int, int);
 int motionSet(int, int, int, int, int, int, float);
 int mtxGetPos(int, int, int);
@@ -243,7 +243,7 @@ int ADXB_DecodeHeaderAu(int a4, int a5, int a6)
         *(unsigned int *)((a4 + 0x98)) = 0x0;
         *(unsigned short *)((a4 + 0xA8)) = 0x4;
         *(unsigned short *)((a4 + 0xAA)) = (*(int *)(((int)stk + 36)));
-        memset((a4 + 0x4C), 0x0, 0x4);
+        game_memset((a4 + 0x4C), 0x0, 0x4);
         t14 = (*(short *)(((int)stk + 32)));
     }
     return t14;
@@ -286,7 +286,7 @@ int ADXB_DecodeHeaderSpsd(int a4, int a5, int a6)
         *(unsigned int *)((a4 + 0x9C)) = 0x0;
         *(unsigned int *)((a4 + 0x98)) = 0x0;
         *(unsigned short *)((a4 + 0xA8)) = 0x2;
-        memset((a4 + 0x4C), 0x0, 0x4);
+        game_memset((a4 + 0x4C), 0x0, 0x4);
         t13 = (*(short *)(((int)stk + 32)));
     }
     return t13;

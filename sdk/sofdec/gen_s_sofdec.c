@@ -15,7 +15,7 @@ int evBallMarkSpawn(int, Stk3);
 int kmytex_GetfreememEx(int, int);
 int kmytex_TXalloc(int, int, int, int);
 int kmytex_TXalloc2(int, int, int, int);
-int memmove(int, int, int);
+int game_memmove(int, int, int);
 int mwRnaErrCallFunc(int, ...);
 int mwRnaGetTransSw(int);
 int mwlRnaAddFlshPos(int);
@@ -192,7 +192,7 @@ int SJRBF_PutChunk(int ringAddress, int queueId, int chunkAddress)
             if ((int)chunkBytes < (int)(wrapMarginBytes - (chunkDataAddress - bufferBaseAddress))) {
                 prefixMirrorBytes = chunkBytes;
             }
-            memmove((((*(int *)((ringAddress + 0x20))) + (chunkDataAddress - bufferBaseAddress)) + (*(int *)((ringAddress + 0x1C)))), (*(int *)((chunkAddress + 0x0))), prefixMirrorBytes);
+            game_memmove((((*(int *)((ringAddress + 0x20))) + (chunkDataAddress - bufferBaseAddress)) + (*(int *)((ringAddress + 0x1C)))), (*(int *)((chunkAddress + 0x0))), prefixMirrorBytes);
         }
         completedChunkAddress = *(int *)((chunkAddress + 0x0));
         ringBufferAddress = *(int *)((ringAddress + 0x1C));
@@ -205,7 +205,7 @@ int SJRBF_PutChunk(int ringAddress, int queueId, int chunkAddress)
                 wrappedBytes = completedBytes;
             }
             bufferStartAddress = *(int *)((ringAddress + 0x1C));
-            memmove(bufferStartAddress, (bufferStartAddress + (((completedChunkAddress - ringBufferAddress) + completedChunkBytes) - wrappedBytes)), wrappedBytes);
+            game_memmove(bufferStartAddress, (bufferStartAddress + (((completedChunkAddress - ringBufferAddress) + completedChunkBytes) - wrappedBytes)), wrappedBytes);
         }
     } else {
         if (queueId == 0) {

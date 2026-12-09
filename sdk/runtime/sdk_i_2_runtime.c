@@ -4,7 +4,7 @@
 extern char gVmsFileCommandStates[];
 extern char gVmsVolumeStates[];
 
-void *memset(void *p, int c, unsigned int n);
+void *game_memset(void *p, int c, unsigned int n);
 int kmiFBSortQueue(void);
 int kmiFBGarbageCollect(void);
 int kmiWriteRegister(int off, int v);
@@ -21,7 +21,7 @@ int buFbrCreateServer(int n);
 int buFbrCreateFiber(int server, int a, int b, int c);
 void memcpy2(short *d, short *s, int n);
 int nlsndStreamGetParam(int a, int b, int c, int d);
-int memcmp(void *a, void *b, int n);
+int game_memcmp(void *a, void *b, int n);
 void ADX_GetCoefficient(int a, int b, void *c, void *d);
 void ADXRNA_SetOutVol(int rna, int vol);
 

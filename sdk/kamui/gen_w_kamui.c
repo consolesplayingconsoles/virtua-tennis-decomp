@@ -24,7 +24,7 @@ int kdSetCallback(int, int, int);
 int kmiReadRegister(int);
 int kmtex_GetTextureLevel(int, int);
 int logoSmallPut(void);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int modeMarkPut(float);
 int mpdrv_dpf(int, ...);
 int mpdrv_set_arctrl_ns(int, int);
@@ -119,7 +119,7 @@ int kmyUnloadDevice(void)
     if ((*(int *)0x8C4743E8) != 0) {
         t2 = ((int (*)(int))((*(int *)0x8C4743E8)))(0x8C4743D8);
     }
-    memset(0x8C4743D8, 0x0, 0x18);
+    game_memset(0x8C4743D8, 0x0, 0x18);
     return 0x0;
 }
 

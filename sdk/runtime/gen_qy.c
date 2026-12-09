@@ -4,8 +4,8 @@
 int _mult64(int, int, int, int);
 int _pow10(int, int, int);
 int _rnd(int, int);
-int memmove(int, int, int);
-int memset(int, int, int);
+int game_memmove(int, int, int);
+int game_memset(int, int, int);
 int _power(int a4, int a5, int a6, int a7);
 
 int _power(int a4, int a5, int a6, int a7)
@@ -53,7 +53,7 @@ int _power(int a4, int a5, int a6, int a7)
     if ((R12 != 1)) goto L_8C1009FE;
     if ((R11 == 0)) goto L_8C1009FE;
     *(unsigned short *)(((int)stk + 4)) = (*(short *)0x8C12C580);
-    memmove(R14, 0x8C12C530, 0x8);
+    game_memmove(R14, 0x8C12C530, 0x8);
     *(unsigned char *)((R14 + 0x8)) = R13;
     R11 = ((R5 - R11));
     L_8C100A10:;
@@ -88,9 +88,9 @@ int _power(int a4, int a5, int a6, int a7)
     *(unsigned char *)((t42 + 0x0)) = ((*(signed char *)((t42 + 0x0))) | 0x80);
     L_8C100A9A:;
     *(unsigned short *)(((*(int *)(((int)stk + 12))) + 0x0)) = (*(short *)(((int)stk + 4)));
-    return (memmove((*(int *)(((int)stk + 16))), R14, 0x8));
+    return (game_memmove((*(int *)(((int)stk + 16))), R14, 0x8));
     L_8C1009FE:;
-    memset(R14, 0x0, 0x9);
+    game_memset(R14, 0x0, 0x9);
     *(unsigned char *)((R14 + 0x0)) = ((*(signed char *)((R14 + 0x0))) | 0x80);
     *(unsigned short *)(((int)stk + 4)) = R13;
     goto L_8C100A10;

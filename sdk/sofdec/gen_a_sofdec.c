@@ -213,7 +213,7 @@ int kmyQueryFinishDMA(int);
 int kmyRegisterCallback(int, int, int);
 int kmyiCheckNativeHandle(int, int);
 int memcpy2(int, int, int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int motFileLoadBegin(int);
 int motFileRequest(int);
 int mwRnaDiscardData(void);
@@ -273,7 +273,7 @@ int nlstripSetVertexContext(int, int);
 int pdGetPeripheral(int);
 int pdInitPeripheral(int, int, int);
 int padLcdModeClear(void);
-int memcmp(int, int, int);
+int game_memcmp(int, int, int);
 int syBtCfgSet(int, int);
 int syCfgInit(int);
 int thunk_fadeScreenDraw(float, float);
@@ -306,7 +306,7 @@ int ADXT_Init(void)
     ADXSJD_Init();
     ADXERR_Init();
     thunk_mwRnaErrEntryFunc(0x8C1E0D30, 0x0);
-    return memset(0x8C20C258, 0x0, 0x460);
+    return game_memset(0x8C20C258, 0x0, 0x460);
 }
 
 int ADXT_Finish(void)
@@ -410,7 +410,7 @@ int ADXERR_Finish(void)
 {
     int t0;
 
-    t0 = memset(0x8C46AD24, 0x0, 0x100);
+    t0 = game_memset(0x8C46AD24, 0x0, 0x100);
     *(unsigned int *)0x8C20C89C = 0x0;
     *(unsigned int *)0x8C20C8A0 = 0x0;
     return t0;
@@ -514,12 +514,12 @@ int ADXRNA_DiscardData(void)
 int ADXSJD_Init(void)
 {
     ADXB_Init();
-    return memset(0x8C46AE24, 0x0, 0x4C0);
+    return game_memset(0x8C46AE24, 0x0, 0x4C0);
 }
 
 int ADXSJD_Finish(void)
 {
-    return memset(0x8C46AE24, 0x0, 0x4C0);
+    return game_memset(0x8C46AE24, 0x0, 0x4C0);
 }
 
 int ADXSJD_GetStat(int streamDecoderAddress)
@@ -743,7 +743,7 @@ void SJUNI_EntryErrFunc(int a4, int a5, int a6)
 int ADXB_Init(void)
 {
     ADXPD_Init();
-    return memset(0x8C4731F8, 0x0, 0x560);
+    return game_memset(0x8C4731F8, 0x0, 0x560);
 }
 
 void ADXB_EntryGetWrFunc(int a4, int a5, int a6)
@@ -841,7 +841,7 @@ void mwlSbGetPitch(int a4, int a5, int a6)
 
 int ADXPD_Init(void)
 {
-    return memset(0x8C4762D4, 0x0, 0x1A0);
+    return game_memset(0x8C4762D4, 0x0, 0x1A0);
 }
 
 void ADXPD_SetMode(int a4, int a5)

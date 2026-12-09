@@ -23,7 +23,7 @@ int fadeDraw(void);
 int fadeScreenStart(int, int, int, int, int, int);
 int fadeStart(int);
 int mainCheckReset(void);
-int memmove(int, int, int);
+int game_memmove(int, int, int);
 int msgWinStep(int, int, int, int, int, int);
 int mtxGetWorldPos(int, int, int, int, int);
 int mtxMultiKeepPos(int);
@@ -924,7 +924,7 @@ int eepromBootLoad(int a4)
     *(unsigned int *)0x8C29BBB8 = R13;
     *(unsigned int *)(((int)stk + 4)) = *(int *)((int)stk + 4);
     L_8C0DF39C:;
-    memmove(0x8C2FBC58, (0xE8 + v0_2), v0_3);
+    game_memmove(0x8C2FBC58, (0xE8 + v0_2), v0_3);
     *(unsigned int *)(((int)stk + 4)) = *(int *)((int)stk + 4);
     goto L_8C0DF3A6;
     L_8C0DF398:;

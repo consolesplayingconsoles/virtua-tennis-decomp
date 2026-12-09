@@ -16,7 +16,7 @@ int kmytex_GetfreememEx(int, int);
 int kmytex_TXalloc(int, int, int, int);
 int kmytex_TXalloc2(int, int, int, int);
 int kmytex_VQFreeEntry(int);
-int memmove(int, int, int);
+int game_memmove(int, int, int);
 int motionBackup(int);
 int motionIsEnd(int);
 int motionSetSpeed(int, float);

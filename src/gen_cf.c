@@ -20,7 +20,7 @@ int kmytex_ABSalloc(int, int, int, int);
 int kmytex_FBAllocEntry(void);
 int kmytex_FBDeQueueEntry(int, int, int);
 int kmytex_FBEnQueueTop(int, int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int motionBackup(int);
 int mpdrv_dpf(int, ...);
 int mpdrv_v2p(int);

@@ -37,7 +37,7 @@ int gdGdcGetCmdStat(int, int);
 int kmSetBorderColor(int, ...);
 int kmyRegisterBGPlane(int);
 int kmyiSetScreenSize(int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int motFileLoadStep(int, int, int, int);
 int motionSet(int, int, int, int, int, int, float);
 int nlCalcPoint(int, int);
@@ -141,13 +141,13 @@ int ADXT_InsertSilence(int a4, int a5, int a6)
     }
     t5 = ((int (*)(int, int, int, int))((*(int *)(((*(int *)((t0 + 0x0))) + 0x18)))))(t0, 0x0, (((int)t1 >> 5) * ((((a5 << 2) << 1) + a5) << 1)), (((int)stk + 4) + 0x8));
     t7 = (int)((int)(*(int *)(((int)stk + 16))) / (int)((((a5 << 2) << 1) + a5) << 1));
-    memset((*(int *)(((int)stk + 12))), 0x0, (t7 * ((((a5 << 2) << 1) + a5) << 1)));
+    game_memset((*(int *)(((int)stk + 12))), 0x0, (t7 * ((((a5 << 2) << 1) + a5) << 1)));
     SJ_SplitChunk((((int)stk + 4) + 0x8), (t7 * ((((a5 << 2) << 1) + a5) << 1)), (((int)stk + 4) + 0x8), ((int)stk + 4));
     t13 = ((int (*)(int, int, int))((*(int *)(((*(int *)((t0 + 0x0))) + 0x20)))))(t0, 0x1, (((int)stk + 4) + 0x8));
     t16 = ((int (*)(int, int, int))((*(int *)(((*(int *)((t0 + 0x0))) + 0x1C)))))(t0, 0x0, ((int)stk + 4));
     t19 = ((int (*)(int, int, int, int))((*(int *)(((*(int *)((t0 + 0x0))) + 0x18)))))(t0, 0x0, ((((int)t1 >> 5) * ((((a5 << 2) << 1) + a5) << 1)) - (t7 * ((((a5 << 2) << 1) + a5) << 1))), (((int)stk + 4) + 0x8));
     t21 = (int)((int)(*(int *)(((int)stk + 16))) / (int)((((a5 << 2) << 1) + a5) << 1));
-    memset((*(int *)(((int)stk + 12))), 0x0, (t21 * ((((a5 << 2) << 1) + a5) << 1)));
+    game_memset((*(int *)(((int)stk + 12))), 0x0, (t21 * ((((a5 << 2) << 1) + a5) << 1)));
     SJ_SplitChunk((((int)stk + 4) + 0x8), (t21 * ((((a5 << 2) << 1) + a5) << 1)), (((int)stk + 4) + 0x8), ((int)stk + 4));
     t27 = ((int (*)(int, int, int))((*(int *)(((*(int *)((t0 + 0x0))) + 0x20)))))(t0, 0x1, (((int)stk + 4) + 0x8));
     t30 = ((int (*)(int, int, int))((*(int *)(((*(int *)((t0 + 0x0))) + 0x1C)))))(t0, 0x0, ((int)stk + 4));

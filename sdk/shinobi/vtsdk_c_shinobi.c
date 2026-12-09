@@ -6,7 +6,7 @@ extern int vmsfs_c_getstate(int a);
 extern int vmsfs_xcreate(int a, int b, int c, int d);
 extern int ADXRNA_DiscardData(int a);
 extern void ADXT_ExecServer(void);
-extern void *memset(void *d, int c, int n);
+extern void *game_memset(void *d, int c, int n);
 extern void vmsio_exit(void);
 extern void ADXB_Destroy(int a);
 extern void ADXCRS_Lock(void);
@@ -51,7 +51,7 @@ int buCreateExecFile(int a, int b, int c, int d)
 
 int vmsfs_exit(void)
 {
-    memset(gVmsVolumeStates, 0, 2624);
+    game_memset(gVmsVolumeStates, 0, 2624);
     vmsio_exit();
     return 0;
 }

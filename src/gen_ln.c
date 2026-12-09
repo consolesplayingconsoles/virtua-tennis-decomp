@@ -5,7 +5,7 @@ int BupRequestSave(int, int, int, int);
 int circuitApplyResult(void);
 int fadeStart(int);
 int matchSetSlowMotion(int, float);
-int memmove(int, int, int);
+int game_memmove(int, int, int);
 int miniBowlingDraw(void);
 int miniDrawModels(float);
 int miniHudDraw(void);
@@ -439,7 +439,7 @@ int miniExec(void)
     *(unsigned int *)(((int)stk + 4)) = *(int *)((int)stk + 4);
     if (t144) goto L_8C036DBE;
     *(unsigned char *)0x8C2FBC7E = (*(signed char *)0x8C2FBE1C);
-    memmove(0x8C40C3DC, 0x8C2FBC58, 0x40);
+    game_memmove(0x8C40C3DC, 0x8C2FBC58, 0x40);
     BupRequestSave(0x0, 0x8C10C468, 0x8C40C2F4, 0x128);
     *(unsigned int *)0x8C2FBE24 = 0x0;
     fadeStart(0x1E);

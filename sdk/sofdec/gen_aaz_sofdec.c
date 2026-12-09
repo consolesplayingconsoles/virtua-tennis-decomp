@@ -24,7 +24,7 @@ int nlSetIntrFunction(int, int);
 int nlSetPalExtMode(int);
 int padInit(void);
 int sndFadeFlagsClear(void);
-int strncpy(int, int, int);
+int game_strncpy(int, int, int);
 int syCblCheck(void);
 int syHwInit(void);
 int syHwInit2(void);
@@ -48,7 +48,7 @@ int ADXSTM_OpenRange(int a4, int a5, int a6)
     }
     t2 = ADXSTMF_Create(t0, 0x0, (((a5 << 8) << 2) << 1), a6);
     if (t2 != 0) {
-        strncpy((t2 + 0x40), 0x8C20AA9C, 0x20);
+        game_strncpy((t2 + 0x40), 0x8C20AA9C, 0x20);
     }
     return t2;
 }

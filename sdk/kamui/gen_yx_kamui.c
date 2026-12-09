@@ -24,7 +24,7 @@ int kmGetFreeTextureMem(int, int);
 int kmSetColorClampValue(Stk4);
 int kmyRegisterCallback(int, int, int);
 int kmyRequestCallback(int, int, int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int nlCalcPoint(int, int);
 int nlCalcVector(int, int);
 int nlCopyMatrix(int, int, float, float, float, float, float, float);
@@ -251,7 +251,7 @@ int FUN_8c205a34(int a4)
 }
 
 /* the tail nlLightCutoffAng and nlLightCutoffRad share (0x8C0EE7A4): light a4's cut-off sine and cosine, and
-   1 / (1 - cos) */
+   1 / (1 - game_cos) */
 
 
 int FUN_8c1f8a4a(int a4)

@@ -3,7 +3,7 @@
 
 int ADXRNA_SetOutPan(int, int, int);
 int ADXSJD_GetNumChan(int);
-int abs(int);
+int game_abs(int);
 int eepromGetSnap(void);
 int kmGetCurrentScanline(int);
 int kmyCopyFromTexture(int, int, int);
@@ -150,7 +150,7 @@ int motionAngleBlend(int a4, int a5)
     float u7;
     float k;
 
-    if (abs((a4 - a5)) >= 0x8000) {
+    if (game_abs((a4 - a5)) >= 0x8000) {
         if ((int)a4 > (int)a5) {
             a5 = (a5 + 0x10000);
         } else {

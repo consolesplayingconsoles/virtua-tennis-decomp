@@ -213,7 +213,7 @@ int kmyQueryFinishDMA(int);
 int kmyRegisterCallback(int, int, int);
 int kmyiCheckNativeHandle(int, int);
 int memcpy2(int, int, int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int motFileLoadBegin(int);
 int motFileRequest(int);
 int mwRnaDiscardData(void);
@@ -273,7 +273,7 @@ int nlstripSetVertexContext(int, int);
 int pdGetPeripheral(int);
 int pdInitPeripheral(int, int, int);
 int padLcdModeClear(void);
-int memcmp(int, int, int);
+int game_memcmp(int, int, int);
 int syBtCfgSet(int, int);
 int syCfgInit(int);
 int thunk_fadeScreenDraw(float, float);
@@ -1769,7 +1769,7 @@ int BupInit(void)
 {
     int t1;
 
-    memset(0x8C40C6B0, 0x0, 0x260);
+    game_memset(0x8C40C6B0, 0x0, 0x260);
     t1 = buInit(0xF, 0xFF, 0x8C40C910, 0x8C0DFC08);
     *(unsigned char *)0x8C40C62E = 0x0;
     return t1;

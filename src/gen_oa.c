@@ -9,8 +9,8 @@ int buGetLastError(int);
 int buMakeBackupFileImage(int, int);
 int buSaveFile(int, int, int, int, int, int);
 int buStat(int);
-int memmove(int, int, int);
-int memset(int, int, int);
+int game_memmove(int, int, int);
+int game_memset(int, int, int);
 int msgWinSet(int, int, int, int, int, int, int);
 int padLcdClear(int);
 int padLcdMessage(int);
@@ -109,11 +109,11 @@ int BupSaveFile(int a4, int a5, int a6, int a7, float f4, float f5, float f6, fl
     *(unsigned int *)(((int)stk + 20)) = ((t22 * 0x4C) + 0x8C40C6B0);
     t24 = buGetDiskInfo((*(int *)0x8C40C628), (((t22 * 0x4C) + 0x8C40C6B0) + 0x14));
     padVmsBeep(0x0, 0xF4);
-    memset((((int)stk + 20) + 0x20), 0x0, 0x60);
+    game_memset((((int)stk + 20) + 0x20), 0x0, 0x60);
     _slow_strcmp1(R13, 0x8C126BA4);
     for (t28 = 0; ; t28++) { *(unsigned char *)((((int)stk + 20) + 0x20) + t28) = *(unsigned char *)(0x8C126AC0 + t28); if (*(unsigned char *)(0x8C126AC0 + t28) == 0) break; }
     for (t29 = 0; ; t29++) { *(unsigned char *)((((int)stk + 20) + 0x32) + t29) = *(unsigned char *)(0x8C126AD4 + t29); if (*(unsigned char *)(0x8C126AD4 + t29) == 0) break; }
-    memmove((((int)stk + 20) + 0x54), 0x8C1D7528, 0x10);
+    game_memmove((((int)stk + 20) + 0x54), 0x8C1D7528, 0x10);
     *(unsigned int *)(((int)stk + 120)) = 0x8C1D753C;
     *(unsigned int *)(((int)stk + 124)) = 0x8C1D755C;
     *(unsigned short *)(((int)stk + 128)) = 0x1;
@@ -169,7 +169,7 @@ int BupSaveFile(int a4, int a5, int a6, int a7, float f4, float f5, float f6, fl
     *(Stk3 *)(((int)stk + 8)) = vecMake(0.0f, 0.0f, 0.0f);
     msgWinSet(0x6, 0x0, 0x0, 0x0, *(int *)((int)stk + 8), *(int *)((int)stk + 12), *(int *)((int)stk + 16));
     padLcdMessage(0xD);
-    memmove(0x8C40C6A8, (((int)stk + 20) + 0x18), 0x8);
+    game_memmove(0x8C40C6A8, (((int)stk + 20) + 0x18), 0x8);
     goto L_8C0DFF08;
     L_8C0DFEB8:;
     if ((R8 != R14)) goto L_8C0DFEC0;

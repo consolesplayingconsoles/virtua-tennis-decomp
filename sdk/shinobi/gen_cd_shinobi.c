@@ -20,7 +20,7 @@ int get_fat(int, int);
 int kdGetDeviceInfo(int);
 int kdInitSystem(int, int);
 int kmyRegisterBGPlane(int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int mpdrv_check_port(int);
 int mpdrv_make_devicedata(int, int);
 int nlLineSendVertex(int, int, int);
@@ -114,7 +114,7 @@ int pdInitPeripheral(int a4, int a5, int a6)
     *(unsigned int *)0x8C45A164 = 0x0;
     *(unsigned int *)0x8C45A160 = 0x1;
     *(unsigned int *)0x8C45A168 = 0x0;
-    memset(0x8C45A16C, 0x0, 0x4E0);
+    game_memset(0x8C45A16C, 0x0, 0x4E0);
     if ((a6 != 0) && (a5 != 0)) {
         *(unsigned int *)0x8C45A164 = 0x1;
         kdInitSystem(a5, a6);

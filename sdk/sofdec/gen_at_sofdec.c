@@ -31,8 +31,8 @@ int kmiFLWCTRLRotateReadyQueue(int);
 int kmyGetDMAValue(int);
 int kmyGetNativeBufferStatus(int, int);
 int kmyRequestCallback(int);
-int memmove(int, int, int);
-int memset(int, int, int);
+int game_memmove(int, int, int);
+int game_memset(int, int, int);
 int modelSwapMaterial(int, int, int);
 int motionSet(int, int, int, int, int, int, float);
 int mpdrv_insertnop(int);
@@ -380,7 +380,7 @@ int ADXB_DecodeHeaderAiff(int a4, int a5, int a6)
     } else {
         *(unsigned short *)((a4 + 0xAA)) = 0x0;
     }
-    memset((a4 + 0x4C), 0x0, 0x4);
+    game_memset((a4 + 0x4C), 0x0, 0x4);
     return (*(short *)(((int)stk + 28)));
 }
 

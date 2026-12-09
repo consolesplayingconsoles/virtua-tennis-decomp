@@ -103,14 +103,14 @@ int circuitTaskRun(void);
 int nlCommonTextureGarbageCollection(void);
 int nlPrintf(Stk4 s);
 int nlObjPutLoadTexture(int a4, int a5);
-int memcmp(int a4, int a5, int a6);
+int game_memcmp(int a4, int a5, int a6);
 int _umemcmp(int a4, int a5, int a6);
 int nlExecuteEvent2(void);
 void syChainMasterHandlerPVR_H(void);
 int cacheOcbiRange(int a4, int a5);
 
 
-int memcmp(int a4, int a5, int a6)
+int game_memcmp(int a4, int a5, int a6)
 {
     int t7;
     int t9;

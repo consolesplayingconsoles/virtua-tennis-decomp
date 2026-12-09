@@ -329,8 +329,8 @@ int kmyiCheckNativeHandle(int);
 int kmyiInitializeNativeBuffer(int, int, int, int);
 int make_header(int, int);
 int memcpy2(int, int, int);
-int memmove(int, int, int);
-int memset(int, int, int);
+int game_memmove(int, int, int);
+int game_memset(int, int, int);
 int motionAdvanceSimple(int);
 int motionRoot(int);
 int motionRoot2(int);
@@ -387,7 +387,7 @@ int padDirOn(int, int);
 int pdVmsLcdWrite1(int, int);
 int set_event(int, int);
 int stageTexLoad(void);
-int memcmp(int, int, int);
+int game_memcmp(int, int, int);
 int syBtCfgSet(int);
 int syChainAddHandler(int, int, int, int);
 int syG2DmaResume(int);
@@ -808,7 +808,7 @@ int SJMEM_Init(void)
     if ((int)t0 <= 0) {
         t1 = *(int *)0x8C20C8F0;
         *(unsigned int *)0x8C20C8F0 = (t1 + 0x1);
-        return memset(0x8C46EB54, 0x0, 0x480);
+        return game_memset(0x8C46EB54, 0x0, 0x480);
     }
     return 0;
 }
@@ -897,7 +897,7 @@ int SJUNI_Init(void)
     if ((int)t0 <= 0) {
         t1 = *(int *)0x8C20C95C;
         *(unsigned int *)0x8C20C95C = (t1 + 0x1);
-        return memset(0x8C46FBD4, 0x0, 0xC00);
+        return game_memset(0x8C46FBD4, 0x0, 0xC00);
     }
     return 0;
 }
@@ -931,7 +931,7 @@ int ADXB_Create(int a4, int a5, int a6, int a7)
     }
     t8 = 0x0;
     if (t0 != 8) {
-        memset(((t0 * 0xAC) + 0x8C4731F8), 0x0, 0xAC);
+        game_memset(((t0 * 0xAC) + 0x8C4731F8), 0x0, 0xAC);
         *(unsigned short *)((((t0 * 0xAC) + 0x8C4731F8) + 0x0)) = 0x1;
         t5 = ADXPD_Create();
         *(unsigned int *)((((t0 * 0xAC) + 0x8C4731F8) + 0x8)) = t5;
@@ -1077,13 +1077,13 @@ int ADXPD_Create(void)
     }
     t7 = 0x0;
     if (t0 != 8) {
-        memset(((t0 * 0x34) + 0x8C4762D4), 0x0, 0x34);
+        game_memset(((t0 * 0x34) + 0x8C4762D4), 0x0, 0x34);
         *(unsigned int *)((((t0 * 0x34) + 0x8C4762D4) + 0x0)) = 0x1;
         *(unsigned int *)((((t0 * 0x34) + 0x8C4762D4) + 0x4)) = t0;
         *(unsigned int *)((((t0 * 0x34) + 0x8C4762D4) + 0x8)) = 0x0;
         *(unsigned int *)((((t0 * 0x34) + 0x8C4762D4) + 0xC)) = 0x0;
         ADX_GetCoefficient(0x1F4, 0xAC44, (((t0 * 0x34) + 0x8C4762D4) + 0x30), ((((t0 * 0x34) + 0x8C4762D4) + 0x30) + 0x2));
-        memset((((t0 * 0x34) + 0x8C4762D4) + 0x28), 0x0, 0x8);
+        game_memset((((t0 * 0x34) + 0x8C4762D4) + 0x28), 0x0, 0x8);
         t7 = ((t0 * 0x34) + 0x8C4762D4);
     }
     return t7;

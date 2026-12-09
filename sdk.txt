@@ -13,12 +13,12 @@ func 8c0f7c74 _quick_evn_mvn
 func 8c0f7dac _quick_odd_mvn
 func 8c0f7e20 _slow_mvn
 func 8c0f7e58 _slow_strcpy
-func 8c0f7eec memmove
-func 8c0f7f30 memset
+func 8c0f7eec game_memmove
+func 8c0f7f30 game_memset
 func 8c0fcf6c _modlu
 func 8c0fd028 quick_strcpy1
-func 8c0fefb8 strlen
-func 8c0fefc8 strncpy
+func 8c0fefb8 game_strlen
+func 8c0fefc8 game_strncpy
 func 8c0ff960 _app_coss
 func 8c0ff9a4 _in_fmods
 func 8c0fff08 longjmp

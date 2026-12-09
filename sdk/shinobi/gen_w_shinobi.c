@@ -24,7 +24,7 @@ int kdSetCallback(int, int, int);
 int kmiReadRegister(int);
 int kmtex_GetTextureLevel(int, int);
 int logoSmallPut(void);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int modeMarkPut(float);
 int mpdrv_dpf(int, ...);
 int mpdrv_set_arctrl_ns(int, int);

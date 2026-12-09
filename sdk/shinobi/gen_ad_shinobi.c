@@ -27,7 +27,7 @@ int kmyQueryFinishDMA(int);
 int kmyRequestCallback(int);
 int kmySetupTA(int);
 int longjmp(int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int nlCalcPoint(int, int);
 int nlCalcVector(int, int);
 int nlInitEvent(void);
@@ -91,8 +91,8 @@ int vmsfs_init(int a4, int a5, int a6)
             break;
         }
     }
-    memset(0x8C464580, 0x0, 0x14);
-    memset(0x8C464598, 0x0, 0xA40);
+    game_memset(0x8C464580, 0x0, 0x14);
+    game_memset(0x8C464598, 0x0, 0xA40);
     vmsfs_setdevicetype(0x0);
     *(unsigned int *)0x8C4694A0 = 0x0;
     t5 = 0x0;
@@ -120,7 +120,7 @@ int vmsfs_init(int a4, int a5, int a6)
     *(unsigned int *)0x8C46949C = 0x0;
     vmsfs_setretry(0xA);
     t19 = *(int *)0x8C469498;
-    memset(0x8C469258, 0x0, (((((t19 << 2) << 1) + t19) << 2) << 1));
+    game_memset(0x8C469258, 0x0, (((((t19 << 2) << 1) + t19) << 2) << 1));
     vmsio_init();
     return 0x0;
 }

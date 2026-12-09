@@ -3,7 +3,7 @@
 
 int ADXRNA_SetOutPan(int, int, int);
 int ADXSJD_GetNumChan(int);
-int abs(int);
+int game_abs(int);
 int eepromGetSnap(void);
 int kmGetCurrentScanline(int);
 int kmyCopyFromTexture(int, int, int);

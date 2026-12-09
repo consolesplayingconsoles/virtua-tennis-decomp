@@ -41,7 +41,7 @@ int camSetupView(void);
 int entryGetColorId(int, Stk3);
 int hudFontNumPut(int, Stk3, float);
 int lightUpdate(int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int motionSet(int, int, int, int, int, int, float);
 int nlRand(void);
 int playerInit(int, int);

@@ -2,7 +2,7 @@
    to the game or library function at the address, with the arguments in r4-r7 and fr4-fr11 as set. */
 
 int check_caps(int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int set_fat(int, int);
 int set_vmstime(int, int);
 int vmsfs_mediainfo_retry(int, int);

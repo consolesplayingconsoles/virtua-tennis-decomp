@@ -213,7 +213,7 @@ int kmyQueryFinishDMA(int);
 int kmyRegisterCallback(int, int, int);
 int kmyiCheckNativeHandle(int, int);
 int memcpy2(int, int, int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int motFileLoadBegin(int);
 int motFileRequest(int);
 int mwRnaDiscardData(void);
@@ -273,7 +273,7 @@ int nlstripSetVertexContext(int, int);
 int pdGetPeripheral(int);
 int pdInitPeripheral(int, int, int);
 int padLcdModeClear(void);
-int memcmp(int, int, int);
+int game_memcmp(int, int, int);
 int syBtCfgSet(int, int);
 int syCfgInit(int);
 int thunk_fadeScreenDraw(float, float);
@@ -567,7 +567,7 @@ int kmySetDisplayBpp(int a4)
 
 int kmyInitializeFog(void)
 {
-    memset(0x8C4707EC, 0x0, 0x210);
+    game_memset(0x8C4707EC, 0x0, 0x210);
     kmyInitializeFogTable();
     return 0x78;
 }
