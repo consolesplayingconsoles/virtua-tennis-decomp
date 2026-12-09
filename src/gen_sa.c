@@ -3,7 +3,7 @@
 
 typedef struct { int w[3]; } Stk3;
 extern float _builtin_sqrtf(float);
-int abs(int);
+int game_abs(int);
 int adxb_DecodeInfoAiffSub(int, int, int, int, int);
 int ballInit(int);
 int buIsFormat(int);
@@ -15,7 +15,7 @@ float cpuLineXAtZ(Stk3, Stk3, float);
 int direntry(int, int);
 int direntry_dirty(int, int);
 int get_fat(int, int, int, int);
-int memcmp(int, int, int);
+int game_memcmp(int, int, int);
 int miniBallObjSpawn(void);
 int miniBowlingScore(void);
 int miniLaunchBall(void);
@@ -1627,7 +1627,7 @@ int angDiff(int a4, int a5)
     register int t0;
     register int t1;
 
-    t0 = abs(((unsigned short)a4 - (unsigned short)a5));
+    t0 = game_abs(((unsigned short)a4 - (unsigned short)a5));
     t1 = (a4 - a5);
     if (((int)t0 >= (int)0x8000) && ((int)(unsigned short)a4 > (int)(unsigned short)a5)) {
         t1 = (-(unsigned short)(a5 - a4));

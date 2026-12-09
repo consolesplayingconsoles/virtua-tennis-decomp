@@ -3,7 +3,7 @@
 
 typedef struct { int w[3]; } Stk3;
 extern float _builtin_sqrtf(float);
-int abs(int);
+int game_abs(int);
 int adxb_DecodeInfoAiffSub(int, int, int, int, int);
 int ballInit(int);
 int buIsFormat(int);
@@ -15,7 +15,7 @@ float cpuLineXAtZ(Stk3, Stk3, float);
 int direntry(int, int);
 int direntry_dirty(int, int);
 int get_fat(int, int, int, int);
-int memcmp(int, int, int);
+int game_memcmp(int, int, int);
 int miniBallObjSpawn(void);
 int miniBowlingScore(void);
 int miniLaunchBall(void);
@@ -163,9 +163,9 @@ int ADXB_CheckAiff(int a4)
 {
     register int t0;
 
-    t0 = memcmp(a4, 0x8C20B974, 0x4);
+    t0 = game_memcmp(a4, 0x8C20B974, 0x4);
     if (t0 == 0) {
-        t0 = memcmp((a4 + 0x8), 0x8C20B97C, 0x4);
+        t0 = game_memcmp((a4 + 0x8), 0x8C20B97C, 0x4);
         if (t0 == 0) {
             return 0x1;
         }
@@ -178,9 +178,9 @@ int ADXB_CheckWav(int a4)
 {
     register int t0;
 
-    t0 = memcmp(a4, 0x8C20B998, 0x4);
+    t0 = game_memcmp(a4, 0x8C20B998, 0x4);
     if (t0 == 0) {
-        t0 = memcmp((a4 + 0x8), 0x8C20B9A8, 0x4);
+        t0 = game_memcmp((a4 + 0x8), 0x8C20B9A8, 0x4);
         if (t0 == 0) {
             return 0x1;
         }
@@ -193,9 +193,9 @@ int ADXB_CheckAu(int a4)
 {
     register int t0;
 
-    t0 = memcmp(a4, 0x8C20B984, 0x4);
+    t0 = game_memcmp(a4, 0x8C20B984, 0x4);
     if (t0 != 0) {
-        t0 = memcmp(a4, 0x8C20B98C, 0x4);
+        t0 = game_memcmp(a4, 0x8C20B98C, 0x4);
         if (t0 == 0) {
             return 0x1;
         }

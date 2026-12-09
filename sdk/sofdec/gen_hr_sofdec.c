@@ -2,7 +2,7 @@
    to the game or library function at the address, with the arguments in r4-r7 and fr4-fr11 as set. */
 
 int kmiWriteRegister(int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int mwRnaCreate_8c1f1d9c(int, int);
 int mwRnaDestroy(int);
 int mwRnaErrEntryFunc(int, int);
@@ -79,8 +79,8 @@ int mwRnaFinish(int a4, int a5, int a6, int a7)
             break;
         }
     }
-    memset(0x8C46D68C, 0x0, 0x480);
-    memset(0x8C46DB0C, 0x0, 0x820);
+    game_memset(0x8C46D68C, 0x0, 0x480);
+    game_memset(0x8C46DB0C, 0x0, 0x820);
     t20 = 0x0;
     t21 = 0x8C46E32C;
     for (;;) {

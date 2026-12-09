@@ -23,7 +23,7 @@ int SJMEM_Lock(void);
 int SJMEM_Unlock(int, int);
 extern int _builtin_get_imask(void);
 extern void _builtin_set_imask(int);
-int abs(int);
+int game_abs(int);
 int fileLoadCloseSlot(int);
 int gdFsClose(int);
 int gdFsGetFileSize(int, int);
@@ -33,7 +33,7 @@ int hudBarDraw(Stk3, float, float);
 int hudBarDrawAlt(Stk3, float, float);
 int kdGetDeviceInfo(int);
 int kdSetGetMediaInfoEx(int, int, int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int mwRnaErrCallFunc(int, ...);
 int mwRnaSetPlaySw(int, int);
 int mwRnaSetTransSw(int, int);
@@ -62,7 +62,7 @@ int prefetch(int);
 int sndSeCursor(void);
 int sprInitRectF(int, int, int, int, int, int);
 int sprPutCropV(int, int, Stk3, float, float, float);
-int strncpy(int, int, int);
+int game_strncpy(int, int, int);
 void unlockApplyW2(void);
 int nlSpriteGetNextSpriteIndex(int a4, int a5, int a6);
 int ADXT_GetTime(int a4, int a5, int a6);
@@ -162,7 +162,7 @@ int angBlend(int a4, int a5, float f4)
     t0 = *(short *)(((int)stk + 8));
     t1 = *(short *)(((int)stk + 4));
     t2 = *(short *)(((int)stk + 8));
-    t3 = abs(((unsigned short)t0 - (unsigned short)t1));
+    t3 = game_abs(((unsigned short)t0 - (unsigned short)t1));
     if ((int)t3 < (int)0x8000) {
         t13 = (unsigned short)(*(short *)(((int)stk + 4)));
     } else {
@@ -247,7 +247,7 @@ int angLerp(int a4, int a5, float f4)
 
     *(unsigned short *)(((int)stk + 4)) = a5;
     t0 = *(short *)(((int)stk + 4));
-    t1 = abs(((unsigned short)t0 - (unsigned short)a4));
+    t1 = game_abs(((unsigned short)t0 - (unsigned short)a4));
     t4 = (int)((float)(unsigned short)a4 + ((float)((unsigned short)t0 - (unsigned short)a4) * f4));
     if ((int)t1 < (int)0x8000) {
     } else {
@@ -478,7 +478,7 @@ int angStepToward(int a4, int a5, int a6)
         t5 = (*(short *)(((int)stk + 4)));
     } else {
         t1 = *(short *)(((int)stk + 4));
-        t2 = abs(((unsigned short)t1 - (unsigned short)a4));
+        t2 = game_abs(((unsigned short)t1 - (unsigned short)a4));
         u3 = ((float)(unsigned short)a4 - ((float)((unsigned short)t1 - (unsigned short)a4) / (float)a6));
         if ((int)t2 < (int)0x8000) {
             u3 = ((float)(unsigned short)a4 + ((float)((unsigned short)t1 - (unsigned short)a4) / (float)a6));

@@ -3,7 +3,7 @@
 
 int ADXERR_EntryErrFunc(int, int);
 int gdFsLoadDir(int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int mwRnaErrEntryFunc(int, int);
 int mwlRnaDummyFunc(void);
 int mwlRnaSetSvrInt(void);

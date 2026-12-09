@@ -24,7 +24,7 @@ int kdSetBlockWrite(int, ...);
 int kdSetCallback(int, int, int);
 int kdSetGetMediaInfoEx(int, int, int, int);
 int kmyRegisterBGPlane(int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int mpdrv_dpf(int, ...);
 int mpdrv_exit(void);
 int mpdrv_set_bread_ns(int, int, int, int, int);
@@ -790,7 +790,7 @@ void kdExitSystem(void)
     syChainDeleteHandler((*(int *)0x8C461B94));
     syChainDeleteHandler((*(int *)0x8C461B90));
     mpdrv_exit();
-    memset(0x8C461C1C, 0x0, 0x240);
+    game_memset(0x8C461C1C, 0x0, 0x240);
     _builtin_set_imask(((unsigned int)(((t0 & 0xF) << 2) << 2) >> 4));
 }
 

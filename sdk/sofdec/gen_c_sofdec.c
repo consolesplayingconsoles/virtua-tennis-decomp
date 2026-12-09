@@ -4,7 +4,7 @@
 int kmiReadRegister(int);
 int kmiWriteRegister(int, int);
 int kmyiCheckNativeHandle(int, int, int, int);
-int memset(int, int, int, int);
+int game_memset(int, int, int, int);
 
 
 void ADXT_SetReloadSct(int a4, int a5)
@@ -25,7 +25,7 @@ void ADXCRS_Init(void)
 
 int ADXSTM_Init(int a4, int a5, int a6, int a7)
 {
-    memset(0x8C46B2E4, 0x0, 0xC80, a7);
+    game_memset(0x8C46B2E4, 0x0, 0xC80, a7);
     return 0x1;
 }
 

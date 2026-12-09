@@ -240,19 +240,19 @@ THE LOOP PERSISTS with all regenerated C.** (The 10:57 "appears to work" report 
   because stop/continue sampling changes the timing; do not compare the two).
 - In every pass the game samples are the `_INITSCT` start, then the video clear loop of `kmyInitializeHardware`. The last game sample
   before each return to `IP.BIN` has the loop counter (r13, of 0x200000) at 80-96%: the clear loop (about 1.1 M iterations/s, ~1.9 s)
-  is running when the reset arrives, or has just ended. Two passes show a different last sample: `memset` (t=12.3) and
+  is running when the reset arrives, or has just ended. Two passes show a different last sample: `game_memset` (t=12.3) and
   `kmyGenerateRegionArray` (t=61.4), i.e. functions that run right AFTER the clear. So the reset comes within about 0.4 s after
-  the clear ends, around `memset` / `kmyGenerateRegionArray` (Kamui's region array build).
+  the clear ends, around `game_memset` / `kmyGenerateRegionArray` (Kamui's region array build).
 - Earlier hypotheses are not supported: nothing the game does before the clear (sysInit's file system code, the pad, the drive
   counter) matters if it never gets past this point. Candidates now: the code after the clear in `kmyInitializeHardware`'s caller
-  (`memset`, `kmyGenerateRegionArray`, `kmyCreateRegionArray`): stack/return address, a pointer into the moved data, the PVR region
+  (`game_memset`, `kmyGenerateRegionArray`, `kmyCreateRegionArray`): stack/return address, a pointer into the moved data, the PVR region
   array buffer address.
 - Emulator housekeeping: a first Flycast instance (pid 50668, started 10:58 by my script) has run 24+ minutes and does not listen on
   3263; `open -a` only re-activates it and ignores the arguments. `open -n -a` starts a separate instance that does listen.
   Two instances are open now (50668 stuck, and the 11:23 one). The script `osascript ... quit` hung and must not be used.
   Each sampling job gets a Monitor on its log (progress, end, stall) so its end is reported without the user asking.
 
-Next (static, no run needed): read the code after the video clear: `kmyInitializeHardware`'s callers, then `memset` and
+Next (static, no run needed): read the code after the video clear: `kmyInitializeHardware`'s callers, then `game_memset` and
 `kmyGenerateRegionArray` in the original asm (`tools/sim/shdis.py --func`), and compare each address they use with `build/mbuild/game.map`
 (`_A_xxxxxxxx` symbols) and the data pieces; check the stack at the end of `kmyInitializeHardware` (pushes and pops balance, return
 address). A denser sample (0.05 s) from the end of the clear would show the last function reached.
@@ -262,7 +262,7 @@ address). A denser sample (0.05 s) from the end of the clear would show the last
   enabled, so `kmyEnableInterrupt` has run), r8 = `A05F6C04` (a Maple DMA register area), r3 = `8C4DF880` (valid RAM, byte read, not a wild
   pointer), then the pc is back in `IP.BIN`. The function's code is identical to the original (only the pool words differ, as moved
   code should). So the game gets past the video clear and `kmInitDevice`, and the reset comes in the Maple (controller) driver or just after.
-  This replaces the earlier "reset around `memset` / `kmyGenerateRegionArray`" reading (those two were also seen; the dense run shows
+  This replaces the earlier "reset around `game_memset` / `kmyGenerateRegionArray`" reading (those two were also seen; the dense run shows
   the Maple driver last).
 - The data/BSS block moved by only three distinct amounts (4,830 mapped data symbols): `0x6C120` (2,779 symbols, a multiple of 32),
   `0x6C85C` (2,046 symbols, NOT a multiple of 32: 28 mod 32) and `0x6C100` (5). Of 641 symbols that were 32-byte aligned in the

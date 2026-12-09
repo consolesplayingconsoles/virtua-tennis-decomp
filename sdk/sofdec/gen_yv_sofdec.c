@@ -39,7 +39,7 @@ int kmSetUserClipping(int, int, int, int);
 int kmyObFindDevice(int, int, int);
 int kmyRegisterBGPlane(int);
 int lightSetTarget(int, int, int, int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int mwRnaErrCallFunc(int, ...);
 int mwlSbFreeWork(int);
 int mwlSbGetDrctLvl(int);
@@ -222,7 +222,7 @@ int mwSbClosePort(int a4)
         mwlSbFreeWork((*(int *)((a4 + 0x1C))));
         *(unsigned int *)((a4 + 0x8)) = 0x0;
         *(unsigned int *)((a4 + 0xC)) = 0x0;
-        memset(a4, 0x0, 0x68);
+        game_memset(a4, 0x0, 0x68);
         *(unsigned char *)((a4 + 0x4)) = 0x0;
         t0 = 0x0;
     }

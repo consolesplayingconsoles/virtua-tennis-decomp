@@ -3,7 +3,7 @@
 
 extern float _builtin_sqrtf(float);
 extern int _builtin_tas(char *);
-float cos(float);
+float game_cos(float);
 int gdFsLoadDir(void);
 int kdRecvFrame(void);
 int kdSetCallback(int, int, int);
@@ -62,7 +62,7 @@ float ADX_GetCoefficient(int a4, int a5, int a6, int a7)
     float u5;
     float u6;
 
-    t1 = cos((((float)a4 * (*(float *)0x8C1EFF74)) / (float)a5));
+    t1 = game_cos((((float)a4 * (*(float *)0x8C1EFF74)) / (float)a5));
     u2 = *(float *)0x8C1EFF7C;
     u3 = (((_builtin_sqrtf((1.0f + 1.0f)) - t1) - _builtin_sqrtf((((_builtin_sqrtf((1.0f + 1.0f)) - t1) + (_builtin_sqrtf((1.0f + 1.0f)) + (-1.0f))) * ((_builtin_sqrtf((1.0f + 1.0f)) - t1) - (_builtin_sqrtf((1.0f + 1.0f)) + (-1.0f)))))) / (_builtin_sqrtf((1.0f + 1.0f)) + (-1.0f)));
     u4 = (((_builtin_sqrtf((1.0f + 1.0f)) - t1) - _builtin_sqrtf((((_builtin_sqrtf((1.0f + 1.0f)) - t1) + (_builtin_sqrtf((1.0f + 1.0f)) + (-1.0f))) * ((_builtin_sqrtf((1.0f + 1.0f)) - t1) - (_builtin_sqrtf((1.0f + 1.0f)) + (-1.0f)))))) / (_builtin_sqrtf((1.0f + 1.0f)) + (-1.0f)));

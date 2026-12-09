@@ -10,7 +10,7 @@ int gdFsOpenG(int, int);
 int kdGetDriverMode(int, int, int, int);
 int kdGetGunPosition(int, int);
 int kdSendFrame(void);
-int memmove(int, int, int);
+int game_memmove(int, int, int);
 int mpdrv_get_device(int);
 int mpdrv_get_portstatus(int);
 int mpdrv_get_version(int, int);
@@ -150,7 +150,7 @@ int gdFsGetFileFad(int handleAddress, int startFadAddress)
 
 int vmsfs_c_settime(int a4, int a5)
 {
-    return memmove(((((((a4 << 2) << 2) << 2) << 1) + 0x8C462180) + 0x6C), a5, 0x8);
+    return game_memmove(((((((a4 << 2) << 2) << 2) << 1) + 0x8C462180) + 0x6C), a5, 0x8);
 }
 
 int direntry_dirty(int a4, int a5)

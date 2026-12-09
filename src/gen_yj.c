@@ -7,7 +7,7 @@ typedef struct { int w[4]; } Stk4;
 typedef struct { int w[6]; } Stk6;
 int resetBackColorZ(int, int, int);
 int nlUnitVector(int);
-int abs(int);
+int game_abs(int);
 int camInit(void);
 int camProject(int, int, Stk3);
 int camWorldToView(Stk4);
@@ -1729,7 +1729,7 @@ int FUN_8c08a2d4(Stk3 s, float f4)
             }
             t22 = 0x0;
             if ((((u5 * f4) / u11) + 0.0f) > (float)t3) {
-                t14 = abs((*(int *)(((int)stk + 24))));
+                t14 = game_abs((*(int *)(((int)stk + 24))));
                 u15 = *(float *)(((((int)stk + 20) + 0x8) + 0x8));
                 u16 = *(float *)0x8C302070;
                 u17 = (-u15);
@@ -1794,7 +1794,7 @@ int FUN_8c08a3a0(Stk3 s, float f4)
             }
             t22 = 0x0;
             if ((float)t3 > ((-((u5 * f4) / u11)) + 0.0f)) {
-                t14 = abs((*(int *)(((int)stk + 24))));
+                t14 = game_abs((*(int *)(((int)stk + 24))));
                 u15 = *(float *)(((((int)stk + 20) + 0x8) + 0x8));
                 u16 = *(float *)0x8C302070;
                 u17 = (-u15);

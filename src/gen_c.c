@@ -4,7 +4,7 @@
 int kmiReadRegister(int);
 int kmiWriteRegister(int, int);
 int kmyiCheckNativeHandle(int, int, int, int);
-int memset(int, int, int, int);
+int game_memset(int, int, int, int);
 
 void advReset(void)
 {

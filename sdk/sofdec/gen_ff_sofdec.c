@@ -25,7 +25,7 @@ int hudBarDrawAlt(Stk3, float, float);
 int hudCallNumPut(int, Stk3, float, float);
 int lineJudgePose(int);
 int lineJudgeShadowPut(int, int);
-int memmove(int, int, int);
+int game_memmove(int, int, int);
 int motionAdvanceSimple(int);
 int nlAddVector(int, int);
 int nlDispStripTrnsl(int, int, Stk16);

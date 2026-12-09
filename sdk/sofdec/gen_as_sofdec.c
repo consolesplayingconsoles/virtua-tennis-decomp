@@ -39,8 +39,8 @@ int fogSetPreset(int, int);
 int get_fat(int, int);
 int kmyMemCopy(int, int, int);
 int lightSet(int, int, int, int);
-int memmove(int, int, int);
-int memset(int, int, int);
+int game_memmove(int, int, int);
+int game_memset(int, int, int);
 int motionSetSpeed(int, float);
 int mwRnaErrCallFunc(int, ...);
 int nlAddVector(int, int);
@@ -158,7 +158,7 @@ int ADXB_DecodeHeaderAdx(int a4, int a5, int a6)
             *(unsigned int *)((a4 + 0x80)) = (a4 + 0x4C);
             *(unsigned int *)((a4 + 0x9C)) = 0x0;
             *(unsigned short *)((a4 + 0xA8)) = 0x0;
-            memset((a4 + 0x4C), 0x0, 0x4);
+            game_memset((a4 + 0x4C), 0x0, 0x4);
             t17 = (*(short *)(((int)stk + 28)));
         }
         t20 = t17;
@@ -268,7 +268,7 @@ void ADXT_Destroy(int a4)
         if ((*(int *)((a4 + 0x74))) != 0) {
             ADXAMP_Destroy((*(int *)((a4 + 0x74))));
         }
-        memset(a4, 0x0, 0x8C);
+        game_memset(a4, 0x0, 0x8C);
         *(unsigned char *)((a4 + 0x0)) = 0x0;
         ADXCRS_Unlock();
     return;

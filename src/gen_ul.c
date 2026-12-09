@@ -2,7 +2,7 @@
    to the game or library function at the address, with the arguments in r4-r7 and fr4-fr11 as set. */
 
 typedef struct { int w[3]; } Stk3;
-int abs(int);
+int game_abs(int);
 int fogSetDensity(int, float);
 float mathLineY(float, float, float, float, float);
 int mtxGetPos(int, int, int);
@@ -65,7 +65,7 @@ int flareSunDraw(void)
     { struct mv3 { int w[3]; }; *(struct mv3 *)(((int)stk + 16)) = *(struct mv3 *)(0x8C287A1C); }
     { struct mv3 { int w[3]; }; *(struct mv3 *)(((int)stk + 4)) = *(struct mv3 *)(0x8C1016D4); }
     vecAnglesTo((((int)stk + 4) + 0x28), (((int)stk + 4) + 0x20), *(Stk3 *)(((int)stk + 4)), *(Stk3 *)(((int)stk + 16)));
-    v0_0 = abs((unsigned short)(*(short *)(((int)stk + 36))));
+    v0_0 = game_abs((unsigned short)(*(short *)(((int)stk + 36))));
     v0_4 = (v0_0);
     if (((int)v0_0 >= (int)0x4000)) goto L_8C08C940;
     goto L_8C08CB74;

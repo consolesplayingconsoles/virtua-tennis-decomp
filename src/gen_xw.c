@@ -30,7 +30,7 @@ int cpuShotTargetSet(int, float, float);
 int effBounceDustCheck(int, int, int, int, int, int, int, int, int, int, int, int);
 int fadeStart(int);
 int fileLoadCloseSlot(int);
-int memmove(int, int, int);
+int game_memmove(int, int, int);
 int miniPopupSpawn(Stk4);
 int msgWinFramePut(int, int, int, int, int, int, int, int, int, int, int, int);
 int msgWinPut(int, int, int, int, int, int, int);
@@ -488,7 +488,7 @@ int FUN_8c0306a4(void)
     padLcdModeClear();
     if (((*(int *)((R11 + 0x0))) == 0)) goto L_8C030990;
     *(unsigned char *)((R12 + 0x26)) = (*(int *)((v0_0 + 0x0)));
-    memmove(0x8C40C3DC, 0x8C2FBC58, 0x40);
+    game_memmove(0x8C40C3DC, 0x8C2FBC58, 0x40);
     BupRequestSave(0x0, 0x8C108280, 0x8C40C2F4, 0x128);
     unlockApplyW1();
     unlockApplyW2();

@@ -38,7 +38,7 @@ int kmyInitializeInterrupt(void);
 int kmyInitializeTA(int);
 int kmyRegisterCallback(int, int, int);
 int kmyRegisterPALEXTCallback(int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int motionRootAtFrame(int, int, int, int, int);
 int motionSet(int, int, int, int, int, int, float);
 int mtxGetPos(int, int, int);
@@ -837,7 +837,7 @@ int rankInsert1(void)
         }
         *(unsigned int *)0x8C421E74 = 0x1;
     }
-    memset(((((*(int *)0x8C421E30) << 2) << 1) + 0x8C421E78), 0x0, 0x8);
+    game_memset(((((*(int *)0x8C421E30) << 2) << 1) + 0x8C421E78), 0x0, 0x8);
     *(unsigned int *)((((((*(int *)0x8C421E30) << 2) << 1) + 0x8C421E78) + 0x0)) = (*(int *)0x8C421E34);
     t25 = *(int *)0x8C421F40;
     *(unsigned char *)((((((*(int *)0x8C421E30) << 2) << 1) + 0x8C421E78) + 0x7)) = t25;

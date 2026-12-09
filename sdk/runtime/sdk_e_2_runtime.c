@@ -15,7 +15,7 @@ extern float gNlObjectFadeColorCopy[];
 extern int gNlObjectModifierModeBits;
 
 
-char *strncpy(char *dst, char *src, unsigned int n)
+char *game_strncpy(char *dst, char *src, unsigned int n)
 {
     char *d;
     unsigned int i;

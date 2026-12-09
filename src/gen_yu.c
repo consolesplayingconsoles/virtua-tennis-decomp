@@ -37,7 +37,7 @@ int gdGdcGetCmdStat(int, int);
 int kmSetBorderColor(int, ...);
 int kmyRegisterBGPlane(int);
 int kmyiSetScreenSize(int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int motFileLoadStep(int, int, int, int);
 int motionSet(int, int, int, int, int, int, float);
 int nlCalcPoint(int, int);
@@ -324,7 +324,7 @@ int FUN_8c0e716e(int a4, int a5)
     register int t37;
 
     *(unsigned int *)(((int)stk + 4)) = a4;
-    memset(a5, 0x0, 0xA);
+    game_memset(a5, 0x0, 0xA);
     *(unsigned int *)(((int)stk + 8)) = (((int)stk + 4) + 0x8);
     t1 = (((int)stk + 4) + 0x8);
     for (;;) {

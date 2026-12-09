@@ -19,7 +19,7 @@ int gameMatchSetup(void);
 int hudBarDrawAlt(Stk3, float, float);
 int hudCallTieBreakDraw(int, int, float, float);
 int matchSetupPlayers(void);
-int memmove(int, int, int);
+int game_memmove(int, int, int);
 int nlGetAverageVector(int, int, int, float, float);
 int nlGetMatrix(int);
 int nlInitEvent(void);
@@ -198,7 +198,7 @@ int arcadeNextMatch(void)
         if ((*(int *)0x8C2FBE2C) != 0) {
             *(unsigned int *)0x8C20D14C = 0x3;
             *(unsigned int *)0x8C20D150 = 0x4;
-            memmove(0x8C40C3DC, 0x8C2FBC58, 0x40);
+            game_memmove(0x8C40C3DC, 0x8C2FBC58, 0x40);
             BupRequestSave(0x0, 0x8C10234C, 0x8C40C2F4, 0x128);
             *(unsigned int *)0x8C2FBE24 = 0x0;
         }
@@ -211,7 +211,7 @@ int arcadeNextMatch(void)
             *(unsigned int *)0x8C287C50 = 0x0;
             *(unsigned int *)0x8C287B3C = ((*(int *)0x8C287B3C) & 0xFFFFFFDF);
             *(unsigned char *)0x8C2FBC7E = (*(signed char *)0x8C2FBE1C);
-            memmove(0x8C40C3DC, 0x8C2FBC58, 0x40);
+            game_memmove(0x8C40C3DC, 0x8C2FBC58, 0x40);
             t110 = BupRequestSave(0x0, 0x8C10234C, 0x8C40C2F4, 0x128);
             *(unsigned int *)0x8C2FBE24 = 0x0;
             t111 = t110;

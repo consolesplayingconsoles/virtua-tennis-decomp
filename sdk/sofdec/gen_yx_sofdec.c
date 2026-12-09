@@ -24,7 +24,7 @@ int kmGetFreeTextureMem(int, int);
 int kmSetColorClampValue(Stk4);
 int kmyRegisterCallback(int, int, int);
 int kmyRequestCallback(int, int, int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int nlCalcPoint(int, int);
 int nlCalcVector(int, int);
 int nlCopyMatrix(int, int, float, float, float, float, float, float);
@@ -241,21 +241,21 @@ int ADXPD_ExecServer(void)
 
 int FUN_8c2001b8(void)
 {
-    memset(0x8C473B98, 0x0, 0x800);
-    memset(0x8C474398, 0x0, 0x40);
-    return (memset(0x8C473858, 0x0, 0x340));
+    game_memset(0x8C473B98, 0x0, 0x800);
+    game_memset(0x8C474398, 0x0, 0x40);
+    return (game_memset(0x8C473858, 0x0, 0x340));
 }
 
 int FUN_8c2001dc(void)
 {
-    memset(0x8C473B98, 0x0, 0x800);
-    memset(0x8C474398, 0x0, 0x40);
-    return (memset(0x8C473858, 0x0, 0x340));
+    game_memset(0x8C473B98, 0x0, 0x800);
+    game_memset(0x8C474398, 0x0, 0x40);
+    return (game_memset(0x8C473858, 0x0, 0x340));
 }
 
 
 /* the tail nlLightCutoffAng and nlLightCutoffRad share (0x8C0EE7A4): light a4's cut-off sine and cosine, and
-   1 / (1 - cos) */
+   1 / (1 - game_cos) */
 
 
 int mwSbStop(int a4)

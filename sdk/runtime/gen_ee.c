@@ -3,8 +3,8 @@
 
 int _add(int, int, int);
 int _sub(int, int, int, int);
-int memmove(int, int, int);
-int memset(int, int, int);
+int game_memmove(int, int, int);
+int game_memset(int, int, int);
 int _div64(int a4, int a5, int a6, int a7);
 
 int _div64(int a4, int a5, int a6, int a7)
@@ -32,13 +32,13 @@ int _div64(int a4, int a5, int a6, int a7)
     *(unsigned int *)(((int)stk + 8)) = v0_3;
     *(unsigned short *)(((int)stk + 12)) = v0_0;
     *(unsigned int *)(((int)stk + 4)) = v0_1;
-    memset((((int)stk + 4) + 0x2C), 0x0, 0x4);
+    game_memset((((int)stk + 4) + 0x2C), 0x0, 0x4);
     v0_3 = *(int *)(((int)stk + 4));
     *(unsigned int *)(((int)stk + 16)) = ((((int)stk + 4) + 0x2C) + 0x4);
-    memmove(((((int)stk + 4) + 0x2C) + 0x4), v0_3, 0x8);
-    memset((((int)stk + 4) + 0x20), 0x0, 0x4);
-    memmove(((((int)stk + 4) + 0x20) + 0x4), (*(int *)(((int)stk + 8))), 0x8);
-    memset((((int)stk + 4) + 0x10), 0x0, 0x10);
+    game_memmove(((((int)stk + 4) + 0x2C) + 0x4), v0_3, 0x8);
+    game_memset((((int)stk + 4) + 0x20), 0x0, 0x4);
+    game_memmove(((((int)stk + 4) + 0x20) + 0x4), (*(int *)(((int)stk + 8))), 0x8);
+    game_memset((((int)stk + 4) + 0x10), 0x0, 0x10);
     *(unsigned int *)(((int)stk + 4)) = ((((int)stk + 4) + 0x10) + 0xB);
     v0_2 = (v0_2);
     R11 = ((((int)stk + 4) + 0x20));

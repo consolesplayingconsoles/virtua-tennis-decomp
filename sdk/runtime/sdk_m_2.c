@@ -1,5 +1,5 @@
 /* Small library functions (batch m): matrix setup sequences, model parameter walks, a 24-byte entry table, byte and
-   halfword splitting, memcmp, palette and print-state setup. */
+   halfword splitting, game_memcmp, palette and print-state setup. */
 
 void nlGetMatrix8(void *m);
 void nlMultiPushedMatrix(void);

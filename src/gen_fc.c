@@ -6,7 +6,7 @@ typedef struct { int w[10]; } Stk10;
 typedef struct { int w[4]; } Stk4;
 int VQalloc(int, int, int, int, int, int, int, int, int);
 extern int _builtin_tas(char *);
-int abs(int);
+int game_abs(int);
 void camWorldToView(Stk4);
 int charaTexFreeAll(void);
 int colliObjInit(int, int, int, int, int, float);
@@ -138,7 +138,7 @@ int screenSphereVisible(Stk3 s, float f4)
     if (f4 > (*(float *)(((((int)stk + 20) + 0x8) + 0x8)))) {
         { struct mv3 { int w[3]; }; *(struct mv3 *)(((int)stk + 8)) = *(struct mv3 *)((((int)stk + 20) + 0x8)); }
         screenProject((((int)stk + 8) + 0xC), (((int)stk + 8) + 0x10), *(Stk3 *)(((int)stk + 8)));
-        t4 = abs((*(int *)(((int)stk + 20))));
+        t4 = game_abs((*(int *)(((int)stk + 20))));
         u5 = *(float *)(((((int)stk + 20) + 0x8) + 0x8));
         u6 = *(float *)0x8C287A10;
         u7 = (-u5);
@@ -147,7 +147,7 @@ int screenSphereVisible(Stk3 s, float f4)
         }
         t19 = 0x0;
         if ((((u6 * f4) / u7) + (*(float *)0x8C08A2CC)) > (float)t4) {
-            t11 = abs((*(int *)(((int)stk + 24))));
+            t11 = game_abs((*(int *)(((int)stk + 24))));
             u12 = *(float *)(((((int)stk + 20) + 0x8) + 0x8));
             u13 = *(float *)0x8C287A10;
             u14 = (-u12);

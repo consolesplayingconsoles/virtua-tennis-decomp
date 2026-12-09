@@ -50,7 +50,7 @@
 8c0f1b10	FUN_0c079ed0	nlLoadRechangeMatrix
 8c0f64e0	FUN_0c07fbe0	nlsndStreamGetBitSize
 8c0f6cb0	FUN_0c080370	nlsndStreamChgFilter
-8c0f7eb8	FUN_0c0813e0	memcmp
+8c0f7eb8	FUN_0c0813e0	game_memcmp
 8c1dd2ae	FUN_0c14ceee	ovMdlEntryTbl
 8c1dd306	FUN_0c14cf46	ovMdlDeleteTbl
 8c1ef39c	FUN_0c16766c	gdGdcReqCmd
@@ -65,7 +65,7 @@
 8c0f6bf0	FUN_0c0802b0	nlsndStreamDetune
 8c0eebaa	FUN_0c08160a	prefetch
 8c0fd08c	FUN_0c085dfc	vsprintf
-8c0fef68	FUN_0c087e40	cos
+8c0fef68	FUN_0c087e40	game_cos
 8c1f09be	FUN_0c16887a	ADXSJD_GetTotalNumSmpl
 8c1f0f54	FUN_0c168e10	ADXSTM_GetStat
 8c1f1808	FUN_0c1696c4	ADXT_ExecHndl

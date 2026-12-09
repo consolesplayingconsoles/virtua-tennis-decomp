@@ -39,8 +39,8 @@ int fogSetPreset(int, int);
 int get_fat(int, int);
 int kmyMemCopy(int, int, int);
 int lightSet(int, int, int, int);
-int memmove(int, int, int);
-int memset(int, int, int);
+int game_memmove(int, int, int);
+int game_memset(int, int, int);
 int motionSetSpeed(int, float);
 int mwRnaErrCallFunc(int, ...);
 int nlAddVector(int, int);
@@ -167,7 +167,7 @@ int _its(int a4, int a5, int a6)
     t0 = R1016;
     t1 = R1004;
     *(unsigned char *)(((t1 + t0) + 0x0)) = 0x0;
-    t2 = memmove((((int)stk + 4) + 0x24), a4, 0x8);
+    t2 = game_memmove((((int)stk + 4) + 0x24), a4, 0x8);
     t3 = R1004;
     R1008 = (t3 - 1);
     R1024 = ((((t3 - 1) << 2) << 1) + 0x8C12C320);
@@ -184,7 +184,7 @@ int _its(int a4, int a5, int a6)
         t5 = (t5 << 1);
         t12 = (0x8 - t5);
         t13 = (0x8 - (0x8 - t5));
-        t5 = (memmove(((0x8 - t5) + (((int)stk + 4) + 0x1C)), ((R1024) + (0x8 - t5)), (0x8 - (0x8 - t5))));
+        t5 = (game_memmove(((0x8 - t5) + (((int)stk + 4) + 0x1C)), ((R1024) + (0x8 - t5)), (0x8 - (0x8 - t5))));
         R1012 = 0x0;
         R1004 = 0x0;
         t14 = 0x8;

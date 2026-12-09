@@ -1,6 +1,6 @@
 /* Small library functions (batch u): SJ buffer destroys, the SJ decoder clears, the stream start. */
 
-void *memset(void *p, int c, unsigned int n);
+void *game_memset(void *p, int c, unsigned int n);
 int ADXSTM_Tell(int *h);
 
 
@@ -22,7 +22,7 @@ int ADXSTM_Start(int *h)
 void SJMEM_Destroy(int *h)
 {
     if (h) {
-        memset(h, 0, 36);
+        game_memset(h, 0, 36);
         h[1] = 0;
     }
 }
@@ -31,7 +31,7 @@ void SJMEM_Destroy(int *h)
 void SJUNI_Destroy(int *h)
 {
     if (h) {
-        memset(h, 0, 48);
+        game_memset(h, 0, 48);
         ((char *)h)[4] = 0;
     }
 }

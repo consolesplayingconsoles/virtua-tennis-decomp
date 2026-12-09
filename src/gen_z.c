@@ -16,7 +16,7 @@ extern void _builtin_prefetch(void *);
 extern void _builtin_set_imask(int);
 extern float _builtin_sqrtf(float);
 extern void _builtin_st_ext(float (*)[4]);
-int abs(int);
+int game_abs(int);
 int buFbrWakeupFiber(int, int);
 int buGetFileInfo(int, int, int);
 int camViewToWorld(int, int, int, int, int, Stk3);
@@ -37,7 +37,7 @@ int kmyMemCopy(int, int, int);
 int kmySetSkipCount(int, int);
 int kmytex_ABSalloc(int, int, int, int);
 int kmytex_GetSmallVQprofile(int, int);
-int memmove(int, int, int);
+int game_memmove(int, int, int);
 int mtxGetPos(int, int, int, int);
 int nlChgObjectPolyAttrSub(int, int);
 int nlCloseEvent(int);
@@ -534,7 +534,7 @@ int angleIsWrapped(int a4, int a5)
 
     *(unsigned short *)(((int)stk + 8)) = a4;
     *(unsigned short *)(((int)stk + 4)) = a5;
-    t2 = abs(((unsigned short)(*(short *)(((int)stk + 8))) - (unsigned short)(*(short *)(((int)stk + 4)))));
+    t2 = game_abs(((unsigned short)(*(short *)(((int)stk + 8))) - (unsigned short)(*(short *)(((int)stk + 4)))));
     return ((((int)t2 >= (int)0x8000)) ? 1 : 0);
 }
 

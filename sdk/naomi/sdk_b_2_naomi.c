@@ -1,5 +1,5 @@
 /* Small SDK (nl library) functions: texture surface tables, triangle/object put attributes, matrix helpers,
-   sprite and sound stream setup, memset. */
+   sprite and sound stream setup, game_memset. */
 
 extern int *gNlTextureSurfaces;
 extern int gNlTextureSurfaceCount;

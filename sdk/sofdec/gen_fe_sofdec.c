@@ -8,7 +8,7 @@ int SJRBF_Create(int, int, int);
 int ballBoyPoseRun(int);
 int colliObjEntry(int);
 int colliObjInit(int, int, int, int, int, float);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int motionAdvance(int);
 int mtxGetWorldPos(int, int, int, int, int);
 int mwRnaCreate(int, int, int);
@@ -88,7 +88,7 @@ int ADXT_Create(int a4, int a5, int a6)
     if ((R4 == 8)) goto L_8C1E114A;
     goto L_8C1E107E;
     L_8C1E107E:;
-    memset(((R4 * R10) + R5), 0x0, R10);
+    game_memset(((R4 * R10) + R5), 0x0, R10);
     *(unsigned char *)((((R4 * R10) + R5) + 0x3)) = R12;
     *(unsigned int *)((((R4 * R10) + R5) + 0x20)) = (((((((R12 << 8) + R12) << 2) << 2) << 1) << 1) + R11);
     *(unsigned int *)((((R4 * R10) + R5) + 0x24)) = (((((unsigned int)((unsigned int)((unsigned int)(((*(int *)(((int)stk + 8))) - ((((((R12 << 8) + R12) << 2) << 2) << 1) << 1)) - 36) >> 8) >> 2) >> 1) << 8) << 2) << 1);

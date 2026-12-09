@@ -5,7 +5,7 @@ typedef struct { int w[3]; } Stk3;
 typedef struct { int w[4]; } Stk4;
 int nlUnitVector(int);
 int _slow_strcmp1(int, int);
-int abs(int);
+int game_abs(int);
 int buAnalyzeBackupFileImage(int, int);
 int buGetDiskInfo(int, int);
 int buGetFileInfo(int, int, int);
@@ -15,7 +15,7 @@ int buLoadFile(int, int, int, int);
 int buStat(int);
 int decoSwingDraw(int, int, Stk3, float);
 int kmFreeTexture(int);
-int memmove(int, int, int);
+int game_memmove(int, int, int);
 int msgWinSet(int, int, int, int, int, int, int);
 int mtxGetPos(int, int, int);
 int nlAddVector(int, int);
@@ -110,7 +110,7 @@ int BupLoadFile(int a4, int a5, int a6, int a7)
                     padLcdMessage(0xA);
                     return t8;
                 }
-                memmove(((*(int *)((int)stk + 24))), ((*(int *)((int)stk + 140))), ((*(int *)((int)stk + 28))));
+                game_memmove(((*(int *)((int)stk + 24))), ((*(int *)((int)stk + 140))), ((*(int *)((int)stk + 28))));
                 if (t8 != 0) {
                     padLcdMessage(0xA);
                     padVmsBeep(0x0, 0x0);
@@ -129,7 +129,7 @@ int BupLoadFile(int a4, int a5, int a6, int a7)
                 msgWinSet(0x6, 0x0, 0x0, 0x0, *(int *)((int)stk + 8), *(int *)((int)stk + 12), *(int *)((int)stk + 16));
                 padLcdMessage(0xD);
                 buGetFileInfo((*(int *)0x8C40C628), a5, (((int)stk + 20) + 0xC));
-                memmove(0x8C40C6A8, (((int)stk + 20) + 0x16), 0x8);
+                game_memmove(0x8C40C6A8, (((int)stk + 20) + 0x16), 0x8);
                 padVmsBeep(0x0, 0x0);
                 if (t8 == 0) {
                     t26 = _slow_strcmp1(a5, 0x8C126AB0);

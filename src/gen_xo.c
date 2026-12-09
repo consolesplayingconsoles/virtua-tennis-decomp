@@ -13,7 +13,7 @@ int cpuAimPointSet(int, int, float, float);
 float cpuDistXZ(int, int);
 int cursorBoxPut(int, Stk3, float, float, float);
 int gameModeSet(int, int, int);
-int memmove(int, int, int);
+int game_memmove(int, int, int);
 int motionAdvance(int);
 int motionIsEnd(int);
 int motionRootAtFrame(int, int, int, int, int);

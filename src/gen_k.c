@@ -14,7 +14,7 @@ int strmVoiceQueueReset(void);
 int strmBgmFadeOut(int, int);
 int eepromGetDiff(void);
 int BupRequestSave(int, int, int, int);
-int memmove(int, int, int);
+int game_memmove(int, int, int);
 int nlRand(void);
 int nlsndSeqRequest(int);
 int cpuDblInit(int a4, int a5, int a6, float f4, float f5, float f6);

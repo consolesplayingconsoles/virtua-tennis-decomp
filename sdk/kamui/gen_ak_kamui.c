@@ -10,7 +10,7 @@ int ADXCRS_Unlock(void);
 int ADXF_GetFsizeSct(int);
 int ADXF_Open(int, int);
 int ADXF_ReadNw32(int, int, int);
-int abs(int);
+int game_abs(int);
 int buIsFormat(int);
 int cacheOcbiRange(int, int);
 int camWorldToView(int, ...);

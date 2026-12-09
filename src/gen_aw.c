@@ -18,7 +18,7 @@ int fileLoadStart(int, int, int);
 int get_fat(int, int);
 int kdGetDevice(int);
 int kdGetDeviceInfo(int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 float motionGetFrame(int);
 int nlArcCos(float);
 int nlArcTan2(float, float);
@@ -333,7 +333,7 @@ int rankInsert2(void)
         }
     }
     t20 = *(int *)0x8C421E30;
-    memset(((((t20 << 1) + t20) << 2) + 0x8C421EC8), 0x0, 0xC);
+    game_memset(((((t20 << 1) + t20) << 2) + 0x8C421EC8), 0x0, 0xC);
     t22 = *(int *)0x8C421E30;
     *(unsigned int *)((((((t22 << 1) + t22) << 2) + 0x8C421EC8) + 0x0)) = (*(int *)0x8C421E34);
     t24 = *(int *)0x8C421E30;

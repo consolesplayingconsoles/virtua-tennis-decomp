@@ -936,7 +936,7 @@ _sub
 _umemcmp
 _unpack
 _xtostr_rounddigits
-abs
+game_abs
 advDrawFigure
 advExec
 advFovKey
@@ -1193,7 +1193,7 @@ convert_support
 copyBytes
 copySmallVQToTextureRom
 copy_device
-cos
+game_cos
 countryNameInit
 countryNamePut
 countryNamePutB
@@ -2223,10 +2223,10 @@ matchStageSlot
 matchStart
 mathLerp
 mathLineY
-memcmp
+game_memcmp
 memcpy2
-memmove
-memset
+game_memmove
+game_memset
 menuDimScreen
 menuIconInitA
 menuIconInitB
@@ -3567,7 +3567,7 @@ str_len
 stringEquals
 stripQuadDrawA
 stripQuadDrawB
-strlen
+game_strlen
 strmBgmFadeOut
 strmBgmPlay
 strmBgmPlayStage
@@ -3599,7 +3599,7 @@ strmVoiceQueueClear
 strmVoiceQueueReset
 strmVoiceSetVol
 strmVoiceVolRestore
-strncpy
+game_strncpy
 sunMatrixSet
 sunPut
 swingBlurPut

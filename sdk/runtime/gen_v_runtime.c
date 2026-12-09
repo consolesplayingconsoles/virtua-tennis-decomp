@@ -28,8 +28,8 @@ int fileLoadCloseSlot(int);
 int kdSetHandler(int, int);
 int kmCreateTextureSurface(int, int, int, int);
 int kmLoadTexture(int, int);
-int memmove(int, int, int);
-int memset(int, int, int);
+int game_memmove(int, int, int);
+int game_memset(int, int, int);
 int mwRnaErrCallFunc(int, ...);
 int mwRnaSetOutPan(int, int, int);
 int nlExitSystem(void);
@@ -95,7 +95,7 @@ int _pow10(int a4, int a5, int a6)
     *(unsigned int *)(((int)stk + 4)) = a6;
     *(unsigned short *)((a5 + 0x0)) = (a4 + 0x3F);
     _pow5(a4, (((int)stk + 4) + 0x8));
-    memset((*(int *)(((int)stk + 4))), 0x0, 0x8);
+    game_memset((*(int *)(((int)stk + 4))), 0x0, 0x8);
     t4 = 0x0;
     t5 = (((int)stk + 4) + 0x8);
     for (;;) {
@@ -121,7 +121,7 @@ int _pow10(int a4, int a5, int a6)
     *(unsigned int *)(((int)stk + 8)) = (0x8 - t4);
     _lsfts(t5, (0x8 - t4), t9);
     *(unsigned short *)((a5 + 0x0)) = ((*(short *)((a5 + 0x0))) - t9);
-    return (memmove((*(int *)(((int)stk + 4))), t5, (*(int *)(((int)stk + 8)))));
+    return (game_memmove((*(int *)(((int)stk + 4))), t5, (*(int *)(((int)stk + 8)))));
 }
 
 

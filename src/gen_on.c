@@ -49,7 +49,7 @@ int matchCheckTiebreak(void);
 int matchGetCpuRank(void);
 int matchPointWon(int);
 int matchSetSlowMotion(int, float);
-int memmove(int, int, int);
+int game_memmove(int, int, int);
 int menuTextMsgPut(int, Stk3, float);
 int menuTextNumPut(int, Stk3, float);
 int menuTextTimePut(int, Stk3, Stk1, float);
@@ -90,7 +90,7 @@ int standBarDraw(int, int, int, int, Stk3);
 int standBoxesDraw(int, int, int, int, int, int, int, int, int, int, int, int);
 int strmBgmPlay(int);
 int strmVoiceQueueReset(void);
-int strncpy(int, int, int);
+int game_strncpy(int, int, int);
 int umpCallDoubleFault(void);
 int umpCallFault(int, int, int, int, int, int, int, int);
 int umpCallLet(int, int, int, int, int, int, int);
@@ -418,7 +418,7 @@ int matchExec(int a4, int a5, int a6, int a7, float f4, float f5)
                                 *(unsigned int *)0x8C287C50 = 0x0;
                                 *(unsigned int *)0x8C287B3C = ((*(int *)0x8C287B3C) & 0xFFFFFFBF);
                                 *(unsigned char *)0x8C2FBC7E = (*(signed char *)0x8C2FBE1C);
-                                memmove(0x8C40C3DC, 0x8C2FBC58, 0x40);
+                                game_memmove(0x8C40C3DC, 0x8C2FBC58, 0x40);
                                 BupRequestSave(0x0, 0x8C10234C, 0x8C40C2F4, 0x128);
                                 *(unsigned int *)0x8C2FBE24 = 0x0;
                             } else {

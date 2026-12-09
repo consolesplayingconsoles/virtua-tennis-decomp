@@ -6,7 +6,7 @@ typedef struct { int w[10]; } Stk10;
 typedef struct { int w[4]; } Stk4;
 int VQalloc(int, int, int, int, int, int, int, int, int);
 extern int _builtin_tas(char *);
-int abs(int);
+int game_abs(int);
 void camWorldToView(Stk4);
 int charaTexFreeAll(void);
 int colliObjInit(int, int, int, int, int, float);

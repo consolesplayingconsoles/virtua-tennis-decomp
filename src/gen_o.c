@@ -6,7 +6,7 @@ int ADXSJD_SetInSj(int, int);
 int ADXSJD_Start(void);
 int ADXSTM_Close(int);
 int ADXT_Stop(void);
-int abs(int);
+int game_abs(int);
 int _lsft(int, int);
 int mwlSbSetFx(int, int, int);
 int mwlSbSetPitch(int, int, int);
@@ -37,7 +37,7 @@ int kmyAllocateArea(int, int, int);
 int kmyConvertAddress64to32(int);
 int kmyGetDisplayParametersInfo(int, int, int);
 int kmyiCheckNativeHandle(int);
-int memmove(int, int, int);
+int game_memmove(int, int, int);
 int mwRnaErrCallFunc(int, ...);
 int nlCalcPoint(int, int);
 int nlPopMatrix(int);
@@ -52,7 +52,7 @@ int nlsndStreamGetHdInfo(int, int);
 int nlsndStreamSetHdInfo(int, int);
 int nlsndStreamSetHdPan(int, int, int);
 int set_event(int, int);
-int strncpy(int, int, int);
+int game_strncpy(int, int, int);
 int nlFreeTextureAll(void);
 int mwRnaSetPitch(int a4, int a5, int a6);
 float valStepToward(int a4, float f4, float f5);
@@ -261,7 +261,7 @@ int angleLerp(int a4, int a5, float f4)
     if (f4 == 0.0f) {
         return a4;
     }
-    if (abs((a4 - a5)) >= 0x8000) {
+    if (game_abs((a4 - a5)) >= 0x8000) {
         if (a4 > a5) {
             a5 = (a5 + 0x10000);
         } else {

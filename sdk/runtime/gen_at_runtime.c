@@ -31,8 +31,8 @@ int kmiFLWCTRLRotateReadyQueue(int);
 int kmyGetDMAValue(int);
 int kmyGetNativeBufferStatus(int, int);
 int kmyRequestCallback(int);
-int memmove(int, int, int);
-int memset(int, int, int);
+int game_memmove(int, int, int);
+int game_memset(int, int, int);
 int modelSwapMaterial(int, int, int);
 int motionSet(int, int, int, int, int, int, float);
 int mpdrv_insertnop(int);
@@ -120,11 +120,11 @@ int _unpack(int a4, int a5, int a6, float f4, float f5)
     _builtin_set_fpscr((t5 & 0xFFE7FFFF));
     _mvito4b(((int)stk + 4), (((((int)stk + 4) + 0x4) + 0x6) - 2));
     _builtin_set_fpscr(((_builtin_get_fpscr()) & 0xFFE7FFFF));
-    memmove(a6, (((int)stk + 4) + 0x1), 0x3);
+    game_memmove(a6, (((int)stk + 4) + 0x1), 0x3);
     _builtin_set_fpscr(((_builtin_get_fpscr()) & 0xFFE7FFFF));
     _mvito4b(((int)stk + 4), (((((int)stk + 4) + 0x4) + 0x6) - 6));
     _builtin_set_fpscr(((_builtin_get_fpscr()) & 0xFFE7FFFF));
-    memmove((a6 + 0x3), ((int)stk + 4), 0x4);
+    game_memmove((a6 + 0x3), ((int)stk + 4), 0x4);
     _builtin_set_fpscr(((_builtin_get_fpscr()) & 0xFFE7FFFF));
     _lsfts(a6, 0x7, 0x3);
     if ((int)(*(short *)((a5 + 0x0))) > 0) {

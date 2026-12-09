@@ -2,8 +2,8 @@
 
 
 
-/* The C library's memmove: copies forward when d is below s, backward otherwise; returns d. */
-char *memmove(char *d, char *s, unsigned int n)
+/* The C library's game_memmove: copies forward when d is below s, backward otherwise; returns d. */
+char *game_memmove(char *d, char *s, unsigned int n)
 {
     unsigned int i;
 

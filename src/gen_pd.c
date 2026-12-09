@@ -4,7 +4,7 @@
 typedef struct { int w[1]; } Stk1;
 typedef struct { int w[3]; } Stk3;
 int hudFontNumPut(int, Stk3, float);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int rankDrawCharaIcon(int, int, Stk3);
 extern int rankDrawString();
 int rankDrawTbl2(Stk3 p);
@@ -74,8 +74,8 @@ int rankDrawTbl2(Stk3 p)
     F14 = (u0);
     F15 = ((1.0f + 1.0f));
     L_8C0E20F6:;
-    memset(R12, 0x0, 0x9);
-    memset(R11, 0x0, 0x6);
+    game_memset(R12, 0x0, 0x9);
+    game_memset(R11, 0x0, 0x6);
     if ((R13 == 9)) goto L_8C0E211C;
     *(unsigned char *)((((*(int *)((int)stk + 76))) + 0x0)) = (R13 + 0x31);
     L_8C0E2122:;

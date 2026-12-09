@@ -1,7 +1,7 @@
 /* Straight-line functions with calls and guards (batch gen_vn): generated from the code and checked by tests. Calls are
    to the game or library function at the address, with the arguments in r4-r7 and fr4-fr11 as set. */
 
-int memcmp(int, int, int);
+int game_memcmp(int, int, int);
 int ADX_DecodeInfoWav(int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14);
 
 int ADX_DecodeInfoWav(int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14)
@@ -23,7 +23,7 @@ int ADX_DecodeInfoWav(int a4, int a5, int a6, int a7, int a8, int a9, int a10, i
     if ((int)a5 > 0) {
         t3 = 0x0;
         for (;;) {
-            t4 = memcmp((t3 + a4), (*(int *)0x8C20CCC4), 0x4);
+            t4 = game_memcmp((t3 + a4), (*(int *)0x8C20CCC4), 0x4);
             if (t4 != 0) {
                 t3 = (t3 + 0x1);
                 if ((int)t3 >= (int)a5) {
@@ -50,7 +50,7 @@ int ADX_DecodeInfoWav(int a4, int a5, int a6, int a7, int a8, int a9, int a10, i
                 if ((int)a5 > 0) {
                     t7 = 0x0;
                     for (;;) {
-                        t8 = memcmp((t7 + a4), (*(int *)0x8C20CCCC), 0x4);
+                        t8 = game_memcmp((t7 + a4), (*(int *)0x8C20CCCC), 0x4);
                         if (t8 != 0) {
                             t7 = (t7 + 0x1);
                             if ((int)t7 >= (int)a5) {

@@ -1,5 +1,5 @@
 /* Small NAOMI library (nl*) and runtime functions: texture and palette loading, trig helpers, object/triangle
-   put attributes, interrupt priority, sound stream and DMA handles, strlen. */
+   put attributes, interrupt priority, sound stream and DMA handles, game_strlen. */
 
 extern float _builtin_sqrtf(float);
 /* the 12-byte struct copy in nlObjPutSetFadeColor compiles to a call of this runtime helper */
@@ -32,7 +32,7 @@ void nlObjPutMvSetMode(int mode);
 void nlstripSetVertexContext(void *a);
 
 
-int strlen(const char *s)
+int game_strlen(const char *s)
 {
     int n = 0;
 

@@ -143,7 +143,7 @@
 8C0F2C90 nlobjput_sub_trnsl
 8C0F64E0 nlsndStreamGetBitSize
 8C0F6CB0 nlsndStreamChgFilter
-8C0F7EB8 memcmp
+8C0F7EB8 game_memcmp
 8C1278D4 g_0c0d6264
 8C1DD2AE ovMdlEntryTbl
 8C1DD306 ovMdlDeleteTbl
@@ -203,7 +203,7 @@
 8C0F6BF0 nlsndStreamDetune
 8C0EEBAA prefetch
 8C0FD08C vsprintf
-8C0FEF68 cos
+8C0FEF68 game_cos
 8C1DC8CC g_0c14a7b8
 8C1DC8D0 g_0c14a7bc
 8C1DC8D4 gNlFontTextureAddress

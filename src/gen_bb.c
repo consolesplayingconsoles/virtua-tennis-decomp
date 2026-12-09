@@ -18,8 +18,8 @@ int evPackRamp(int, int, int, int);
 int kmRender(int);
 int kmRenderRect(int);
 int kmSetRegionClipping(int, int, int, int);
-int memmove(int, int, int);
-int memset(int, int, int);
+int game_memmove(int, int, int);
+int game_memset(int, int, int);
 int nlAddVector3op(int, int, int);
 int nlArcTan2(float, float);
 int nlDispStripTexOfsTrnsl(int, int, int);
@@ -344,10 +344,10 @@ int eepromVmuSave(int a4)
     int t21;
     int stk[38];
 
-    memset((((int)stk + 12) + 0x18), 0x0, 0x60);
+    game_memset((((int)stk + 12) + 0x18), 0x0, 0x60);
     for (t1 = 0; ; t1++) { *(unsigned char *)((((int)stk + 12) + 0x18) + t1) = *(unsigned char *)(0x8C126AC0 + t1); if (*(unsigned char *)(0x8C126AC0 + t1) == 0) break; }
     for (t2 = 0; ; t2++) { *(unsigned char *)((((int)stk + 12) + 0x2A) + t2) = *(unsigned char *)(0x8C126AD4 + t2); if (*(unsigned char *)(0x8C126AD4 + t2) == 0) break; }
-    memmove((((int)stk + 12) + 0x4C), 0x8C1D7528, 0x10);
+    game_memmove((((int)stk + 12) + 0x4C), 0x8C1D7528, 0x10);
     *(unsigned int *)(((int)stk + 104)) = 0x8C1D753C;
     *(unsigned int *)(((int)stk + 108)) = 0x8C1D755C;
     *(unsigned short *)(((int)stk + 112)) = 0x1;

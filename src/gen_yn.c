@@ -29,7 +29,7 @@ int hudBannerSubPut(Stk3, float);
 int hudFlagPut(int, Stk3, float);
 int hudPanelDraw(int, int, float);
 int lightOverrideDiffuse(int, int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int mtxGetWorldPos(int, int, int, int, int);
 int ndbLoadStart(void);
 int nlArcSin(float);
@@ -1155,7 +1155,7 @@ int FUN_8c0dfc1a(int a4, int a5, int a6)
             *(unsigned int *)((((a4 * 0x4C) + 0x8C40C6B0) + 0x8)) = 0x0;
             *(unsigned int *)((((a4 * 0x4C) + 0x8C40C6B0) + 0xC)) = 0x0;
             *(unsigned int *)((((a4 * 0x4C) + 0x8C40C6B0) + 0x10)) = 0x0;
-            memset((((a4 * 0x4C) + 0x8C40C6B0) + 0x14), 0x0, 0x38);
+            game_memset((((a4 * 0x4C) + 0x8C40C6B0) + 0x14), 0x0, 0x38);
         }
     } else {
         if (a6 == 0) {

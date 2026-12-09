@@ -1,7 +1,7 @@
 /* Small SDK functions, batch f (VT pilot). Behaviour-checked only. */
 
 extern float _builtin_sqrtf(float);
-extern void *memset(void *d, int c, int n);
+extern void *game_memset(void *d, int c, int n);
 extern int kmSetFogDensity(int v);
 extern int gdFsReopenHn(int a, int b, int c, int d);
 extern int gdFsRead(int h, int a, int b);
@@ -11,7 +11,7 @@ extern int kmyiCheckNativeHandle(int h);
 extern void ADXB_ExecOneAuUlaw(char *p);
 extern void ADXB_ExecOneAu8(char *p);
 extern void ADXB_ExecOneAu16(char *p);
-extern int memcmp(char *a, char *b, int n);
+extern int game_memcmp(char *a, char *b, int n);
 extern int kmiReadRegister(int a);
 
 extern unsigned int gNlPrintFlags;

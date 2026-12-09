@@ -20,7 +20,7 @@ int kmytex_FBDeQueueEntry(int, int, int);
 int kmytex_FBEnQueueEntry(int, int, int);
 int kmytex_FBEnQueueTop(int, int, int);
 int kmytex_FBFreeEntry(int);
-int memset(int, int, int);
+int game_memset(int, int, int);
 int nlCommonTextureGetNextTextureIndex(void);
 int nlCreateTextureParam(int);
 float nlInnerProduct(int, int);
