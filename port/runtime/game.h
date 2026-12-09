@@ -3,6 +3,10 @@
 #ifndef GAME_H
 #define GAME_H
 
+/* the disc file the runner loads as the game's executable: the disc's boot file, or the file it loads when that is only a
+   loader (`game_h.py --write --boot <file>`, port/README.md step 1) */
+#define GAME_BOOT       "1ST_READ.BIN"
+
 /* the start code: what runs before main (the entry, 0x8C010000 + the IP.BIN's bootstrap offset), and the three calls the
    runtime makes in its place (runner.c game_main) */
 #define GAME_START      0x8C1DCC60u
@@ -24,5 +28,9 @@
    middle. Crazy Taxi's: its MainLoop mode 0x8C1EE234 (0 attract, 1 the game, 3 menu), HUD mode 1 */
 /* #define GAME_MAIN_MODE         0x00000000u */
 /* #define GAME_HUD_MODE          1 */
+
+/* pvr.c: the distance from PARAM_BASE to the buffer the game fills for that render (TA_ISP_BASE at its list init), for a
+   game where the default (the nearest buffer at or above PARAM_BASE) takes a wrong one. PORT_DEBUG_PVR prints both */
+/* #define GAME_TA_ISP_OFFSET     0x00000000u */
 
 #endif
