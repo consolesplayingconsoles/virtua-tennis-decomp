@@ -4,14 +4,7 @@
 
 **Explore this decomp project with [Shuriken Explorer](https://consolesplayingconsoles.github.io/dc-shuriken-explorer/) and see the game's models, skeletons, animations, textures, images, sounds, text and side-by-side C and assembly code directly in your browser.**
 
-**A complete decompilation of the Dreamcast Virtua Tennis**. It builds and plays. No issues are known, please report any.
-
-It rebuilds the game's executable byte for byte. 
-A function is **done** when its C behaves like the original's code: `tools/sim/equiv.py` runs both on test cases and compares
-every register and memory write the original makes. The C is not the original's bytes. The game is built from it with the
-movable build (`make c`), which compiles the C, lays it out where the original code was, and keeps the original's data and
-library code at their addresses. How strong each function's proof is depends on how much of its code the cases run;
-[`docs/equivalent.md`](docs/equivalent.md) lists that per function.
+**A complete [dc-decomp-kickoff](https://github.com/consolesplayingconsoles/dc-decomp-kickoff)-based decompilation of the Dreamcast Virtua Tennis**. It builds and plays, in emulators and on a Dreamcast. No issues are known, please report any.
 
 _**This is not a traditional, human-idiomatic decompilation.** It is structured and documented for AI consumption,
 and its tooling is built for the automation and scale of that paradigm.
@@ -21,6 +14,101 @@ the Shuriken Explorer code and asset views, the build pipeline and the author's 
 
 **This repository contains no game code or data.** You supply your own disc; [`setup.sh`](setup.sh) generates
 everything game-derived on your machine, and `.gitignore` keeps it out of git.
+
+## Build and run
+
+This builds the game for the Dreamcast; the native Linux port is under [Ports](#ports).
+
+You need: your own copy of the disc as a `.gdi` with its track files, Python 3 and Docker. **No Katana SDK is needed:** the build uses Hitachi's compiler, assembler and linker, which a script fetches (step 1). Your own SDK works too.
+Docker must be running: the first build makes a small tools image and assembles every file (a few minutes). On Linux
+x86_64 without Docker, `DC_LOCAL=1` runs the tools through `wibo` instead.
+
+1. Get the compilers (once). The script checks each download and writes `SDK_PATH` into `.env`:
+
+   ```
+   python3 get_compilers.py ../compilers .
+   ```
+
+   To use your own Katana SDK instead, run `cp .env.sample .env` and set `SDK_PATH` in it.
+
+2. Get the tools (once):
+
+   ```
+   git clone --branch "$(cat KICKOFF)" --depth 1 https://github.com/consolesplayingconsoles/dc-decomp-kickoff ../dc-decomp-kickoff
+   ```
+
+   ```
+   mkdir -p tools && cp -R ../dc-decomp-kickoff/scripts/tools/. tools/
+   ```
+
+3. Read your disc and split the executable (once):
+
+   ```
+   make setup GDI="path/to/your disc.gdi"
+   ```
+
+4. Check the split rebuilds the original byte for byte (ends with `MATCH`):
+
+   ```
+   make
+   ```
+
+5. Build the game from the C into a copy of your disc:
+
+   ```
+   make disc GDI="path/to/your disc.gdi"
+   ```
+
+6. Play the `.gdi` in `build/disc-cbuild/` in a Dreamcast emulator, or on the console from an optical drive emulator (ODE), such as a GDEMU, from its SD card.
+
+## Tools
+
+They come from [dc-decomp-kickoff](https://github.com/consolesplayingconsoles/dc-decomp-kickoff), at the version in [`KICKOFF`](KICKOFF): step 2 of
+[Build and run](#build-and-run) fetches them.
+
+| To | Use |
+|---|---|
+| Build the game from the C | `make c`, `make disc` (`tools/8-build/`) |
+| Check a change to the C | `python3 tools/sim/equiv.py src/<file>.c` |
+| Trace a crash on the running game | `tools/9-runtime/` |
+| Build the native port | `tools/10-port/` |
+| Name a function | `python3 tools/common/rename.py` |
+| Name a model, sound or picture | [`models.txt`](models.txt), then `tools/3-assets/model_map.py` |
+| Read the progress | `make progress` |
+
+## Ports
+
+The game also runs natively on x86-64 Linux, and ports to other platforms are welcome: macOS, Windows, Android, the web or another console. The Linux one is the template, and a setup that other games can reuse belongs in [dc-decomp-kickoff](https://github.com/consolesplayingconsoles/dc-decomp-kickoff).
+
+| Port | Platform | By |
+|---|---|---|
+| This repository | Linux (x86-64) | [consolesplayingconsoles](port/) |
+
+## How it's built
+
+The executable rebuilds byte for byte, one assembly file per function. Each function then has C that behaves like the original's code:
+[`tools/sim/equiv.py`](tools/sim/equiv.py) runs both on test cases and compares every register and memory write the original makes.
+[`docs/equivalent.md`](docs/equivalent.md) lists the evidence per function. The game is built from that C (`make c`), laid out where the
+original code was, keeping the original's data and library code at their addresses. Names come from signature matching against the SDK's
+libraries and from reading the code.
+
+It was made with [dc-decomp-kickoff](https://github.com/consolesplayingconsoles/dc-decomp-kickoff), whose skill describes the steps and how equivalence is checked. [`AGENTS.md`](AGENTS.md) has
+this repo's own rules.
+
+[![A Dev Used Claude to Rebuild Crazy Taxi. No Source Code. A video by Claudius Papirus on how a decomp like this one works](https://img.youtube.com/vi/dyJl3t4HluM/hqdefault.jpg)](https://www.youtube.com/watch?v=dyJl3t4HluM&t=108s)
+
+A video on how a decomp like this one works, by Claudius Papirus. It covers the Crazy Taxi decomp, made the same way. The link starts at 1:48, where it reaches Crazy Taxi.
+
+## Supported version
+
+| | |
+|---|---|
+| Release | Virtua Tennis (USA), MK-51054, V1.001, 2000-06-08, NTSC-U |
+| `1ST_READ.BIN` | 2,084,052 bytes, SHA-1 `a89bfbe56503d6fce48f56615eb5a8565a0c61fb` |
+| Linked at | `0x8C010000` |
+| SDK era | Katana R10.1 (Release 11) libraries, built 1999 to Mar 2000 (Shinobi 1.68, 25 of 30 library builds match R10.1/R11b; ADXT 5.66 is R9 only) |
+
+Other releases are different builds: [`setup.sh`](setup.sh) refuses them rather than produce a broken split.
 
 ## Progress
 
@@ -54,63 +142,6 @@ GAME ASSETS (EXTRA)
 
 Updated on every commit by `tools/hooks/pre-commit` (enable once per clone:
 `git config core.hooksPath tools/hooks`).
-
-## The steps
-
-This decomp follows the steps of the dc-decomp-kickoff skill: six from the disc to checked C for every function, then three to build, run and stabilise the game from that C, then the native port. [`AGENTS.md`](AGENTS.md) has the detail.
-
-| #             | Step                                    | You provide                           | What it does                                                                                                                                                                                                                                                                                 |
-|---------------|-----------------------------------------|---------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1             | **Decomp project setup**                | The disc as a `.gdi`, a Katana SDK    | Installs the tools (Docker, Python 3) and checks your game disc and SDK.                                                                                                                                                                                                                     |
-| 2             | **Signature-driven baseline**           |                                       | Splits the executable into one assembly file per function, rebuilds it **byte for byte**, names functions by signature.                                                                                                                                                                      |
-| 3             | **Asset mapping**                       |                                       | Writes the text, model, texture and audio maps.                                                                                                                                                                                                                                              |
-| 4 (optional)  | **Opportunity-driven optional boosts**  | The materials                         | Uses what you hand over (a later port, a prototype, cheat codes...) to save work in later steps.                                                                                                                                                                                             |
-| 5             | **Incremental script-generated decomp** | SDK library sources                   | Matches the SDK's own library source against the original bytes, then checks script-generated C on test cases in a simulator, with directed cases for what they miss. Matching projects do matching C here.                                                                                  |
-| 6             | **Experience-driven agentic decomp**    |                                       | Takes what is left one pocket at a time, writing C and test cases until each function is checked equivalent on test cases in a simulator. The plan is in [`AGENTS.md`](AGENTS.md).                                                                                                           |
-| 7             | **Code size reduction**                 |                                       | Shrinks the compiled C to the size of the original game code; a smaller function replaces the old one only if it still passes the check.                                                                                                                                                     |
-| 8             | **Build from C**                        | The disc as a `.gdi`                  | Builds the executable and a disc image from the C (`make disc GDI="your disc.gdi"`). The SDK stays the original bytes by default; building it from C too is possible, and is work on your side.                                                                                              |
-| 9             | **Runtime repairs**                     | Flycast GDB, coder's cable (optional) | Traces each stop to its function and step, fixes it there and builds again, until the game is stable (`status.txt`: boots to menu, playable, stable). Flycast GDB and a serial debugger help. After a tools update, a read-only survey lists the generated functions worth generating again. |
-| 10 (optional) | **Native port**                         | Docker, your disc (`.gdi`)            | Native port tooling on top of the checked C, for running the game outside the console as an x86-64 Linux program (experimental). For a port, every SDK function needs C except the hardware drivers.                                                                                         |
-
-## Tools
-
-The necessary toolset for this decomp is [dc-decomp-kickoff](https://github.com/consolesplayingconsoles/dc-decomp-kickoff)'s, at the version in [`KICKOFF`](KICKOFF). Get it once:
-
-```
-git clone --branch "$(cat KICKOFF)" --depth 1 https://github.com/consolesplayingconsoles/dc-decomp-kickoff
-cp -R dc-decomp-kickoff/scripts/tools tools
-```
-
-## Build
-
-You need: your own copy of the disc as a `.gdi` with its track files, Python 3, Docker, and a Katana SDK (its Hitachi
-assembler and linker do the build; any folder layout works).
-
-```
-make setup GDI="path/to/your disc.gdi"
-echo 'SDK_PATH="/path/to/katana-sdk"' > .env      # once: where your SDK is (not committed)
-make
-make c                                            # the executable built from the C (build/cbuild/game.bin)
-make disc GDI="path/to/your disc.gdi"             # the game built the way status.txt's MODE says, in a copy of your disc (build/disc-cbuild/)
-```
-
-`make` (which runs [`build.sh`](build.sh)) should end with `MATCH`. The other targets are listed at the top of the `Makefile`.
-
-It builds its own small tools image the first time (Docker must be running). The first build assembles every file
-(a few minutes); after that only changed files. (Running the scripts with `bash` means file permissions never matter;
-[`./build.sh`](build.sh) works too once [`setup.sh`](setup.sh) has run.) Docker is required; on Linux x86_64 without
-Docker, `DC_LOCAL=1` runs the tools through `wibo` instead.
-
-## Supported version
-
-| | |
-|---|---|
-| Release | Virtua Tennis (USA), MK-51054, V1.001, 2000-06-08, NTSC-U |
-| `1ST_READ.BIN` | 2,084,052 bytes, SHA-1 `a89bfbe56503d6fce48f56615eb5a8565a0c61fb` |
-| Linked at | `0x8C010000` |
-| SDK era | Katana R10.1 (Release 11) libraries, built 1999 to Mar 2000 (Shinobi 1.68, 25 of 30 library builds match R10.1/R11b; ADXT 5.66 is R9 only) |
-
-Other releases are different builds: [`setup.sh`](setup.sh) refuses them rather than produce a broken split.
 
 ## What is here
 
@@ -146,8 +177,9 @@ Other releases are different builds: [`setup.sh`](setup.sh) refuses them rather 
 
 | path | what |
 |---|---|
-| [src/](src/) | C: Equivalent files (checked by `tools/sim/equiv.py`, not built; the `gen_*.c` files were written by `tools/5-generated/gen_equiv`) and matching C units (built, see below) |
-| [partial/](partial/) | C that was written but did not pass the check: drafts, counted apart from done |
+| [src/](src/) | The game's C: Equivalent files (checked by `tools/sim/equiv.py` and built by `make c`, not by `make`; the `gen_*.c` files were written by `tools/5-generated/gen_equiv`) and matching C units (built by both) |
+| [sdk/](sdk/) | The library functions' C, one folder per library |
+| [partial/](partial/) | Drafts: C that was written but did not pass the check, counted apart from done |
 | [sdk-verified.txt](sdk-verified.txt) | Library functions whose bytes the SDK source you supplied reproduces (written by `tools/5-generated/sdk_source.py`) |
 | [sdk-headers/](sdk-headers/), [sdk-patches.txt](sdk-patches.txt) | The SDK headers and the changes to the supplied sources that `tools/5-generated/sdk_source.py` needs |
 
@@ -163,115 +195,55 @@ Other releases are different builds: [`setup.sh`](setup.sh) refuses them rather 
 
 | path | what |
 |---|---|
+| [get_compilers.py](get_compilers.py) | Fetch Hitachi's compilers, checked by hash, so no SDK is needed |
 | [setup.sh](setup.sh) | Extract and verify your executable, generate [asm/](asm/), [text-map/](text-map/) and [model-map/](model-map/) |
 | [Makefile](Makefile) | The build commands: `make setup`, `make`, `make c`, `make disc`, `make progress` |
 | [build.sh](build.sh) | Assemble, link, convert, compare with your original |
 | [disc.sh](disc.sh) | Build a playable disc image of your version (files you put under `disc/`) |
 | [textures.sh](textures.sh) | Optional: every standard texture on one page, to look through |
 
-**Local only (git-ignored)**
-
-| path | what | written by |
-|---|---|---|
-| tools/ | The toolset, dc-decomp-kickoff's at the version in [`KICKOFF`](KICKOFF) | you, once ([Tools](#tools)) |
-| 1ST_READ.BIN, asm/, objects.txt | Your executable and the assembly generated from it | [setup.sh](setup.sh) (with `tools/1-2-baseline/gdi_read.py` and `tools/1-2-baseline/split_asm.py`) |
-| sdk-source/ | The C of the library functions, from the SDK source you supplied | `tools/5-generated/sdk_source.py` |
-| build/ | Build output, the generator's log ([build/gen_run.log](build/gen_run.log)) and its report of why functions failed ([build/gen_failed.txt](build/gen_failed.txt)) | `make` (build/obj/, build/out.bin), `make c` (build/cbuild/), `tools/5-generated/gen_equiv` (its log and report) |
-| state/ | Working state: notes, failed cases, the remaining-functions report ([state/remaining.md](state/remaining.md)) and its cache | `tools/5-generated/gen_equiv` (failed cases), `tools/5-generated/remaining.py` (the report), `tools/common/ledger.py` (notes) |
+What the build writes locally (`tools/`, `asm/`, `build/`, `state/`, `sdk-source/`, your executable) is git-ignored: [Build and run](#build-and-run) makes it.
 
 ## Model map
 
-[`setup.sh`](setup.sh) also builds [`model-map/game.dcgs`](model-map/game.dcgs) (with `tools/3-assets/model_map.py`): every model it recognises in the disc files, the
-table in the executable that holds it, the texture lists, every sound it recognises (CRI ADX and AHX streams, and the sound
-banks), and, where a skeleton is known, characters assembled from their parts. It is plain tab-separated text in sections (`[models]`, `[assemblies]`, `[rigs]`, `[bones]`, `[audio]`, `[textures]`) and it is
-**committed**: it holds addresses, offsets, sizes and names only, no game bytes or text (the text map is the one
-that stays local). Regenerate it with `python3 tools/3-assets/model_map.py 1ST_READ.BIN "$(cat BASE)" functions.txt "<your disc>.gdi" model-map`.
-
-- **No setup needed to start.** With no rules the map still lists every model it recognises, grouped by the table that holds it.
-- **[`models.txt`](models.txt) is what is known about the game's models**, one rule per line: `chars` and `structs` (tables whose
-  layout is understood), `rig` / `bone` / `assemble` (a skeleton posed from a motion record), `nodes` / `nodelayout` (linked node structs in
-  the executable, each character placed in its bind pose), `textures` (pairs a
-  model file with a texture file of another name; matching names are found by themselves), `note`, and the two a
-  person adds by naming things: `name <file> <offset> <text>` (one model), `sound <file> <entry> <text>` (one sound), `image <file> <offset> <text>` (one picture) and `table <address> <group> <label>`
-  (a whole table). The syntax is in the header of `tools/3-assets/model_map.py`.
-- **Naming convention.** A row shows the name first and the id beside it, and only the id when there is no name.
-  Names are tidied the same way everywhere: words separated by single spaces (underscores and camelCase become
-  spaces), each word starting with a capital, no parentheses. Ids (hex offsets, table addresses, the game's own
-  identifiers) are never changed.
-- **Naming things.** Edit [`models.txt`](models.txt) and rerun the tool, or use a model viewer that opens this folder and writes
-  the `name` and `table` lines for you, into two sorted blocks at the end of the file, so a naming session is a small
-  `git diff`. Commit the diff.
-
-## Equivalent C and shared library code
-
-How strong an Equivalent function is depends on its test cases, so `tools/sim/equiv.py` reports how many of the original's instructions they
-run. The original's code is kept as one assembly file per function, the baseline the build keeps checking. C written by `tools/5-generated/gen_equiv` is
-script-generated: it is checked on generated cases, which are then widened (`gen_equiv --direct` and `--retest`, and cases by hand for the branches
-nobody ran). There is no pass mark: a function that passes is done, and the total test coverage on the badge says how strong the evidence is. [`AGENTS.md`](AGENTS.md) lists the steps this decomp follows.
-
-`src/<file>.c` with no `@unit` header is C checked for behaviour only: `python3 tools/sim/equiv.py src/<file>.c`
-runs each function in an SH-4 interpreter twice per test case, the original bytes and your compiled C,
-and they must agree on calls, memory writes and the result. Passing functions are listed in
-[`tests/equivalent.txt`](tests/equivalent.txt) and counted as done. The loop, and how to write many of them quickly, is in
-[`AGENTS.md`](AGENTS.md) and the kickoff skill's `docs/equivalent-pipeline.md`.
-
-## Matching C units (the build tier)
-
-A file `src/<name>.c` whose first line is `/* @unit <start>-<end> [shc options] */` replaces every
-asm file in that address range. [`build.sh`](build.sh) compiles it with the SDK's `shc` to assembly, lays it
-out exactly like the original (`tools/1-2-baseline/fill.py`: alignment as nops, reserved gaps as `0xEE`, padded
-to `<end>`), assembles it and links it in place; the result still has to `MATCH`. A unit with
-constant data (initialised local arrays, const tables, string literals) also names where the
-original link put that data: `/* @unit <start>-<end> @data <dstart>-<dend> [shc options] */`. The
-data becomes its own piece at that range, in source order; both ranges must start and end on asm
-file boundaries (add them to [`functions.txt`](functions.txt): `F <addr> 0 FUN_<addr>` for a function start,
-`D <addr> 0 data_<addr>` for a data boundary, which is not counted as a function). A unit is one
-original source file: all its functions share literal pools, so it goes in only when all of it
-matches. A unit can sit in a folder of [`src/`](src/) (`src/<dir>/<file>.c`) and name pieces of its own (`@ddata`, `@bdata`); options starting with `+` in the header
-(`+pool32`, `+synth16`, `+r04`, ...) are opt-in layouts and compilers for the files that need them; a unit that asks for none gets the default layout.
-`tools/common/fcmp.py` and `tools/7-reduction/permute.py` compare and rewrite a unit function by function. A game with code overlays builds them with
-`bash build_overlays.sh`. The options and overlays are described in the kickoff skill's `docs/matching-units.md` and `docs/overlays.md`.
-`python3 tools/progress.py` reports the state,
-each function in one bucket: done (equivalent C; matching C and SDK source part of it), named only (a name is
-not done work), unnamed; plus documented functions and named globals. [`docs/equivalent.md`](docs/equivalent.md) holds
-the evidence for each equivalent function.
-
-## Names
-
-Names come from signature matching against the Katana SDK's own libraries (only unique matches are applied);
-small wrappers inherit the name of the function they call.
-
-## How this was started
-
-This repo was autogenerated using
-[dc-decomp-kickoff](https://github.com/consolesplayingconsoles/dc-decomp-kickoff). It follows the steps above; [`AGENTS.md`](AGENTS.md) says how.
+[`model-map/game.dcgs`](model-map/game.dcgs) lists every model, sound and picture the tools recognise in the disc, by name and address. [`models.txt`](models.txt) holds what is known about the game's models. How the map is made is in the kickoff's [3-assets tools](https://github.com/consolesplayingconsoles/dc-decomp-kickoff/blob/main/scripts/tools/3-assets/README.md).
 
 ## Legal
 
-This is a fan exercise: taking Virtua Tennis apart, function by function, to understand how a game we love works. It is
-written down as readable equivalent C and notes for anyone who wants to look inside too.
+A fan project: Virtua Tennis taken apart, function by function, to understand how a much loved game works.
 
-- **No game data here.** This repository holds no executable, disc image, models, textures, sounds or text from the
-  game. `setup.sh` reads what the build needs from your own disc, and that stays on your machine. Without a copy of the
-  game, nothing here builds or runs.
-- **Your own copy.** Use a backup of a disc you own. A mod made with what you learn is applied by each player to their
-  own copy, within the game's licence and the law where you live.
-- **Share your work, not the game.** Patches and code that hold none of the game's data are yours to share. Disc images,
-  game files and builds that contain them are not, so please don't post or ask for them here. Such requests will be
-  closed.
-- **Not the original source.** The C was reverse engineered from the executable. It is not the developer's source code
-  and contains none of it.
-- **The SDK is not here either.** The build needs a Katana SDK, which you bring yourself. Repositories that hold such
-  material (for example `Kochise/dreamcast-docs`) are named solely as examples of the type of material required. This
-  project has no affiliation with, and makes no representation regarding, those repositories, their contents, or their
-  licensing. You are solely responsible for determining whether you are entitled to obtain and use any such material.
+- **What was made here.** The tools, the test cases that check the C, and the documentation are the work of consolesplayingconsoles.
+- **Credit, never profit.** If you use this decomp, please say where it came from and link to this repository and to [dc-decomp-kickoff](https://github.com/consolesplayingconsoles/dc-decomp-kickoff), whose tools it was made with, and don't make money from
+  it or from anything built on it.
+- **Your own decomps are yours to share.** Made one of another game with
+  [dc-decomp-kickoff](https://github.com/consolesplayingconsoles/dc-decomp-kickoff)? Share it, as long as it holds none of the game's data.
+- **The game is not here.** No executable, disc image or assets: the build reads them from your own disc. Please don't post or ask for them.
+- **Not the original source.** The C was reverse engineered from the executable and contains none of the developer's code.
+- **No SDK is in this repository.** The build fetches the compilers, or uses your own Katana SDK.
 
-All credit for the game goes to the team that made it. Virtua Tennis and its publisher's trademarks belong to their
-owners, and this project is not affiliated with or endorsed by them. Studying their work this closely only deepens the
-admiration for it.
+All credit for the game goes to the team that made it. Virtua Tennis and its publisher's trademarks belong to their owners, and this project
+is not affiliated with or endorsed by them.
 
 ## About the author
 
 📸 **Instagram:** [@consolesplayingconsoles](https://www.instagram.com/consolesplayingconsoles/)
 
 🔗 **Everything else:** [consolesplayingconsoles.com](https://consolesplayingconsoles.com)
+
+### Related projects
+
+| Project | What it is |
+|---|---|
+| 🔍 **[Shuriken Explorer](https://consolesplayingconsoles.github.io/dc-shuriken-explorer/)** | See the game's models, animations, textures, sounds, text and code in your browser |
+| 📚 **[SDK decomp guide](https://github.com/consolesplayingconsoles/dc-sdk-decomp-guide)** | An index of work on the SDK code Dreamcast games link, with a guide |
+| 🌐 **[consolesplayingconsoles.com](https://consolesplayingconsoles.com)** | News, mods and patches |
+
+### Sibling decompilations
+
+Other Dreamcast games decompiled with [dc-decomp-kickoff](https://github.com/consolesplayingconsoles/dc-decomp-kickoff), the same way as this one.
+
+| Game | Status |
+|---|---|
+| [Crazy Taxi](https://github.com/consolesplayingconsoles/crazy-taxi-decomp) | Complete |
+| [Jet Set Radio](https://github.com/consolesplayingconsoles/jet-set-radio-decomp) | Complete |
+| [Zombie Revenge](https://github.com/consolesplayingconsoles/zombie-revenge-decomp) | Complete |
