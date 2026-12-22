@@ -332,9 +332,12 @@ int selCursorInputB(int a4, int a5, int a6, int a7)
     R0 = (((~(((~R0) + 0x1) & 0x1)) + 0x1));
     goto L_8C0AAA5A;
     L_8C0AAAA2:;
-    R6 = (0x8C185414);
-    R7 = (0x8C185418);
+    /* The SH-4 loads the width table into r5 before saving it across the retry loop. */
+    R5 = 0x8C185414;
+    R6 = R5;
+    R7 = R5 + 4;
     if (((R1004) == 0)) goto L_8C0AAB5E;
+    R4 = R11;
     if (((*(int *)(((R14 + R13) + 0x4))) != 0)) goto L_8C0AAB0E;
     *(unsigned int *)(((R14 + R13) + 0x0)) = ((int)((int)((*(int *)(((R14 + R13) + 0x0))) + 0x1) % (int)(*(int *)((R6 + 0x0)))));
     R1004 = R5;
@@ -345,7 +348,8 @@ int selCursorInputB(int a4, int a5, int a6, int a7)
     goto L_8C0AAC20;
     L_8C0AAAD4:;
     *(unsigned int *)((R10 + 0x0)) = ((int)((int)((*(int *)((R10 + 0x0))) + 0x1) % (int)(*(int *)(((R1004) + 0x0)))));
-    if (((int)(R4 + 0x1) < (int)((*(int *)(((R1004) + 0x0))) - 1))) goto L_8C0AAAF2;
+    R4 += 1;
+    if (((int)R4 < (int)((*(int *)(((R1004) + 0x0))) - 1))) goto L_8C0AAAF2;
     goto L_8C0AAC20;
     L_8C0AAB0E:;
     *(unsigned int *)(((R14 + R13) + 0x0)) = ((int)((int)((*(int *)(((R14 + R13) + 0x0))) + 0x1) % (int)(*(int *)((R7 + 0x0)))));
@@ -357,10 +361,12 @@ int selCursorInputB(int a4, int a5, int a6, int a7)
     goto L_8C0AAC20;
     L_8C0AAB28:;
     *(unsigned int *)((R10 + 0x0)) = ((int)((int)((*(int *)((R10 + 0x0))) + 0x1) % (int)(*(int *)(((R1004) + 0x0)))));
-    if (((int)(R4 + 0x1) >= (int)((*(int *)(((R1004) + 0x0))) - 1))) goto L_8C0AAC20;
+    R4 += 1;
+    if (((int)R4 >= (int)((*(int *)(((R1004) + 0x0))) - 1))) goto L_8C0AAC20;
     goto L_8C0AAB42;
     L_8C0AAB5E:;
     if (((R1012) == 0)) goto L_8C0AAC20;
+    R4 = R11;
     if (((*(int *)(((R14 + R13) + 0x4))) != 0)) goto L_8C0AABCA;
     R1004 = (R14 + R13);
     t230 = *(int *)((R6 + 0x0));
@@ -375,7 +381,8 @@ int selCursorInputB(int a4, int a5, int a6, int a7)
     L_8C0AAB90:;
     t240 = *(int *)(((R1004) + 0x0));
     *(unsigned int *)((R10 + 0x0)) = ((int)((int)(((*(int *)((R10 + 0x0))) + t240) - 1) % (int)t240));
-    if (((int)(R4 + 0x1) >= (int)((*(int *)(((R1004) + 0x0))) - 1))) goto L_8C0AAC20;
+    R4 += 1;
+    if (((int)R4 >= (int)((*(int *)(((R1004) + 0x0))) - 1))) goto L_8C0AAC20;
     goto L_8C0AABAE;
     L_8C0AABCA:;
     t245 = *(int *)((R7 + 0x0));
@@ -391,7 +398,8 @@ int selCursorInputB(int a4, int a5, int a6, int a7)
     L_8C0AABEA:;
     t257 = *(int *)(((R1004) + 0x0));
     *(unsigned int *)((R10 + 0x0)) = ((int)((int)(((*(int *)((R10 + 0x0))) + t257) - 1) % (int)t257));
-    if (((int)(R4 + 0x1) >= (int)((*(int *)(((R1004) + 0x0))) - 1))) goto L_8C0AAC20;
+    R4 += 1;
+    if (((int)R4 >= (int)((*(int *)(((R1004) + 0x0))) - 1))) goto L_8C0AAC20;
     goto L_8C0AAC08;
     L_8C0AA99C:;
     R8 = (0x1);
@@ -649,9 +657,12 @@ int selCursorInput(int a4, int a5)
     R0 = (((~(((~R0) + 0x1) & 0x1)) + 0x1));
     goto L_8C0AA470;
     L_8C0AA4B8:;
-    R1008 = 0x8C185414;
-    R7 = (0x8C185418);
+    /* The SH-4 loads the width table into r5 before saving it across the retry loop. */
+    R5 = 0x8C185414;
+    R1008 = R5;
+    R7 = R5 + 4;
     if (((R1020) == 0)) goto L_8C0AA57C;
+    R4 = R10;
     if (((*(int *)(((R14 + R12) + 0x4))) != 0)) goto L_8C0AA528;
     *(unsigned int *)(((R14 + R12) + 0x0)) = ((int)((int)((*(int *)(((R14 + R12) + 0x0))) + 0x1) % (int)(*(int *)(((R1008) + 0x0)))));
     R1008 = R5;
@@ -662,7 +673,8 @@ int selCursorInput(int a4, int a5)
     goto L_8C0AA64A;
     L_8C0AA4EE:;
     *(unsigned int *)((R9 + 0x0)) = ((int)((int)((*(int *)((R9 + 0x0))) + 0x1) % (int)(*(int *)(((R1008) + 0x0)))));
-    if (((int)(R4 + 0x1) < (int)((*(int *)(((R1008) + 0x0))) - 1))) goto L_8C0AA50C;
+    R4 += 1;
+    if (((int)R4 < (int)((*(int *)(((R1008) + 0x0))) - 1))) goto L_8C0AA50C;
     goto L_8C0AA64A;
     L_8C0AA528:;
     R1008 = (R14 + R12);
@@ -675,10 +687,12 @@ int selCursorInput(int a4, int a5)
     goto L_8C0AA64A;
     L_8C0AA546:;
     *(unsigned int *)((R9 + 0x0)) = ((int)((int)((*(int *)((R9 + 0x0))) + 0x1) % (int)(*(int *)(((R1008) + 0x0)))));
-    if (((int)(R4 + 0x1) >= (int)((*(int *)(((R1008) + 0x0))) - 1))) goto L_8C0AA64A;
+    R4 += 1;
+    if (((int)R4 >= (int)((*(int *)(((R1008) + 0x0))) - 1))) goto L_8C0AA64A;
     goto L_8C0AA560;
     L_8C0AA57C:;
     if ((R9 == 0)) goto L_8C0AA64A;
+    R4 = R10;
     if (((*(int *)(((R14 + R12) + 0x4))) != 0)) goto L_8C0AA5E8;
     R1016 = (R14 + R12);
     t203 = *(int *)(((R1008) + 0x0));
@@ -693,7 +707,8 @@ int selCursorInput(int a4, int a5)
     L_8C0AA5AE:;
     t213 = *(int *)(((R1008) + 0x0));
     *(unsigned int *)((R9 + 0x0)) = ((int)((int)(((*(int *)((R9 + 0x0))) + t213) - 1) % (int)t213));
-    if (((int)(R4 + 0x1) >= (int)((*(int *)(((R1008) + 0x0))) - 1))) goto L_8C0AA64A;
+    R4 += 1;
+    if (((int)R4 >= (int)((*(int *)(((R1008) + 0x0))) - 1))) goto L_8C0AA64A;
     goto L_8C0AA5CC;
     L_8C0AA5E8:;
     R1016 = (R14 + R12);
@@ -710,7 +725,8 @@ int selCursorInput(int a4, int a5)
     L_8C0AA614:;
     t229 = *(int *)(((R1008) + 0x0));
     *(unsigned int *)((R9 + 0x0)) = ((int)((int)(((*(int *)((R9 + 0x0))) + t229) - 1) % (int)t229));
-    if (((int)(R4 + 0x1) >= (int)((*(int *)(((R1008) + 0x0))) - 1))) goto L_8C0AA64A;
+    R4 += 1;
+    if (((int)R4 >= (int)((*(int *)(((R1008) + 0x0))) - 1))) goto L_8C0AA64A;
     goto L_8C0AA632;
     L_8C0AA3B0:;
     R6 = (0x1);
