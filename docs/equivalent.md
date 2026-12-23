@@ -22548,32 +22548,6 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - exactly 5
 - the cases run 44 of 50 instructions
 
-### game_abs (`8C0F7EA8`, 14 bytes, `sdk/runtime/gen_c_runtime.c`)
-- equivalent on 15 development and 7 holdout cases, in `tests/gen_c_runtime/game_abs.json`
-- case 0
-- case 1
-- case 2
-- case 3
-- case 4
-- case 5
-- case 6
-- case 7
-- case 8
-- case 9
-- case 10
-- case 11
-- case 12
-- case 13
-- case 14
-- case 15
-- case 16
-- case 17
-- case 18
-- case 19
-- case 20
-- case 21
-- the cases run 7 of 7 instructions
-
 ### advDrawFigure (`8C02EFB0`, 486 bytes, `src/gen_vb.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_vb/advDrawFigure.json`
 - case 0
@@ -30196,46 +30170,6 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 48
 - case 49
 - the cases run 33 of 33 instructions
-
-### game_cos (`8C0FEF68`, 58 bytes, `sdk/runtime/gen_am_runtime.c`)
-- equivalent on 18 development and 18 holdout cases, in `tests/gen_am_runtime/game_cos.json`
-- case 5
-- case 0
-- case 0
-- case 1
-- case 2
-- case 3
-- case 4
-- case 5
-- case 6
-- case 7
-- case 8
-- case 9
-- case 10
-- case 11
-- case 12
-- case 13
-- case 14
-- case 15
-- case 117
-- case 116
-- case 107
-- case 110
-- case 39
-- case 137
-- case 113
-- case 61
-- case 102
-- case 71
-- case 78
-- case 155
-- case 65
-- case 95
-- case 106
-- case 53
-- case 111
-- case 134
-- the cases run 29 of 29 instructions
 
 ### countryNameInit (`8C092680`, 86 bytes, `src/gen_e.c`)
 - equivalent on 15 development and 7 holdout cases, in `tests/gen_e/countryNameInit.json`
@@ -44081,6 +44015,151 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 20
 - case 21
 - the cases run 17 of 19 instructions
+
+### game_abs (`8C0F7EA8`, 14 bytes, `sdk/runtime/gen_c_runtime.c`)
+- equivalent on 15 development and 7 holdout cases, in `tests/gen_c_runtime/game_abs.json`
+- case 0
+- case 1
+- case 2
+- case 3
+- case 4
+- case 5
+- case 6
+- case 7
+- case 8
+- case 9
+- case 10
+- case 11
+- case 12
+- case 13
+- case 14
+- case 15
+- case 16
+- case 17
+- case 18
+- case 19
+- case 20
+- case 21
+- the cases run 7 of 7 instructions
+
+### game_cos (`8C0FEF68`, 58 bytes, `sdk/runtime/gen_am_runtime.c`)
+- equivalent on 18 development and 18 holdout cases, in `tests/gen_am_runtime/game_cos.json`
+- case 5
+- case 0
+- case 0
+- case 1
+- case 2
+- case 3
+- case 4
+- case 5
+- case 6
+- case 7
+- case 8
+- case 9
+- case 10
+- case 11
+- case 12
+- case 13
+- case 14
+- case 15
+- case 117
+- case 116
+- case 107
+- case 110
+- case 39
+- case 137
+- case 113
+- case 61
+- case 102
+- case 71
+- case 78
+- case 155
+- case 65
+- case 95
+- case 106
+- case 53
+- case 111
+- case 134
+- the cases run 29 of 29 instructions
+
+### game_memcmp (`8C0F7EB8`, 52 bytes, `sdk/runtime/gen_ae_runtime.c`)
+- equivalent on 18 development and 14 holdout cases, in `tests/gen_ae_runtime/game_memcmp.json`
+- case 0
+- case 27
+- case 2
+- case 6
+- case 11
+- case 19
+- case 23
+- case 29
+- case 30
+- case 32
+- case 34
+- case 38
+- case 40
+- case 42
+- case 43
+- case 45
+- case 55
+- case 57
+- case 134
+- case 118
+- case 141
+- case 159
+- case 144
+- case 158
+- case 145
+- case 136
+- case 146
+- case 138
+- case 119
+- case 156
+- case 126
+- case 150
+- the cases run 26 of 26 instructions
+
+### game_memmove (`8C0F7EEC`, 68 bytes, `sdk/runtime/sdk_v_2.c`)
+- equivalent on 3 development and 3 holdout cases, in `tests/sdk_v_2/game_memmove.json`
+- same
+- forward (d below s)
+- backward (d above s)
+- n 0
+- apart
+- overlap by 1 backward
+- the cases run 34 of 34 instructions
+
+### game_memset (`8C0F7F30`, 24 bytes, `sdk/runtime/sdk_b_2_runtime.c`)
+- equivalent on 4 development and 3 holdout cases, in `tests/sdk_b_2_runtime/game_memset.json`
+- n=0
+- n=1
+- n=13
+- value over a byte
+- n=32
+- negative val
+- n=3 odd start
+- the cases run 12 of 12 instructions
+
+### game_strlen (`8C0FEFB8`, 16 bytes, `sdk/runtime/sdk_c_2_runtime.c`)
+- equivalent on 3 development and 3 holdout cases, in `tests/sdk_c_2_runtime/game_strlen.json`
+- empty
+- one
+- word
+- long
+- high bytes
+- two
+- the cases run 8 of 8 instructions
+
+### game_strncpy (`8C0FEFC8`, 46 bytes, `sdk/runtime/sdk_e_2_runtime.c`)
+- equivalent on 4 development and 4 holdout cases, in `tests/sdk_e_2_runtime/game_strncpy.json`
+- short src, pads
+- exact fit
+- truncated
+- zero n
+- empty src
+- long
+- n one
+- big pad
+- the cases run 23 of 23 instructions
 
 ### gdDcfChkDmaTrans_ (`8C1E6968`, 14 bytes, `sdk/shinobi/gen_a_shinobi.c`)
 - equivalent on 15 development and 7 holdout cases, in `tests/gen_a_shinobi/gdDcfChkDmaTrans_.json`
@@ -64433,69 +64512,12 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 59
 - the cases run 11 of 11 instructions
 
-### game_memcmp (`8C0F7EB8`, 52 bytes, `sdk/runtime/gen_ae_runtime.c`)
-- equivalent on 18 development and 14 holdout cases, in `tests/gen_ae_runtime/game_memcmp.json`
-- case 0
-- case 27
-- case 2
-- case 6
-- case 11
-- case 19
-- case 23
-- case 29
-- case 30
-- case 32
-- case 34
-- case 38
-- case 40
-- case 42
-- case 43
-- case 45
-- case 55
-- case 57
-- case 134
-- case 118
-- case 141
-- case 159
-- case 144
-- case 158
-- case 145
-- case 136
-- case 146
-- case 138
-- case 119
-- case 156
-- case 126
-- case 150
-- the cases run 26 of 26 instructions
-
 ### memcpy2 (`8C1FFE9C`, 20 bytes, `sdk/sofdec/sdk_i_2_sofdec.c`)
 - equivalent on 2 development and 1 holdout cases, in `tests/sdk_i_2_sofdec/memcpy2.json`
 - 3 halfwords
 - 0
 - 1
 - the cases run 10 of 10 instructions
-
-### game_memmove (`8C0F7EEC`, 68 bytes, `sdk/runtime/sdk_v_2.c`)
-- equivalent on 3 development and 3 holdout cases, in `tests/sdk_v_2/game_memmove.json`
-- same
-- forward (d below s)
-- backward (d above s)
-- n 0
-- apart
-- overlap by 1 backward
-- the cases run 34 of 34 instructions
-
-### game_memset (`8C0F7F30`, 24 bytes, `sdk/runtime/sdk_b_2_runtime.c`)
-- equivalent on 4 development and 3 holdout cases, in `tests/sdk_b_2_runtime/game_memset.json`
-- n=0
-- n=1
-- n=13
-- value over a byte
-- n=32
-- negative val
-- n=3 odd start
-- the cases run 12 of 12 instructions
 
 ### menuDimScreen (`8C0D089A`, 510 bytes, `src/gen_pq.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_pq/menuDimScreen.json`
@@ -96329,8 +96351,8 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 136
 - the cases run 139 of 148 instructions
 
-### selCursorInput (`8C0AA2F8`, 1494 bytes, `src/gen_in.c`)
-- equivalent on 18 development and 18 holdout cases, in `tests/gen_in/selCursorInput.json`
+### selCursorInput (`8C0AA2F8`, 1494 bytes, `src/gen_ai.c`)
+- equivalent on 22 development and 22 holdout cases, in `tests/gen_ai/selCursorInput.json`
 - hand: search
 - hand: search
 - case 52
@@ -96349,6 +96371,10 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 65
 - case 79
 - case 82
+- hand: right onto two taken cells, row 0
+- hand: left onto two taken cells, row 0
+- hand: right onto two taken cells, row 1
+- hand: left onto two taken cells, row 1
 - hand: search
 - hand: search
 - hand: search
@@ -96367,10 +96393,15 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 70
 - case 80
 - case 83
-- the cases run 355 of 701 instructions
+- hand: right with every other cell of row 0 taken
+- hand: left with every other cell of row 0 taken
+- hand: right with every other cell of row 1 taken
+- hand: left with every other cell of row 1 taken
+- the cases run 554 of 709 instructions
+- not run: 8c0aa3ac-8c0aa3ae (2), 8c0aa41a-8c0aa422 (5), 8c0aa466-8c0aa46e (5), 8c0aa484-8c0aa48c (5), 8c0aa712-8c0aa73a (21), 8c0aa764-8c0aa79e (30), 8c0aa7f2-8c0aa89e (87)
 
-### selCursorInputB (`8C0AA908`, 1598 bytes, `src/gen_in.c`)
-- equivalent on 18 development and 18 holdout cases, in `tests/gen_in/selCursorInputB.json`
+### selCursorInputB (`8C0AA908`, 1598 bytes, `src/gen_ai.c`)
+- equivalent on 22 development and 22 holdout cases, in `tests/gen_ai/selCursorInputB.json`
 - hand: search
 - hand: search
 - hand: search
@@ -96389,6 +96420,10 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 23
 - case 25
 - case 28
+- hand: right onto two taken cells, row 0
+- hand: left onto two taken cells, row 0
+- hand: right onto two taken cells, row 1
+- hand: left onto two taken cells, row 1
 - hand: search
 - hand: search
 - hand: search
@@ -96407,10 +96442,15 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 24
 - case 26
 - case 29
-- the cases run 158 of 720 instructions
+- hand: right with every other cell of row 0 taken
+- hand: left with every other cell of row 0 taken
+- hand: right with every other cell of row 1 taken
+- hand: left with every other cell of row 1 taken
+- the cases run 429 of 733 instructions
+- not run: 8c0aa95e (1), 8c0aa96a (1), 8c0aa998-8c0aa99a (2), 8c0aa9b8-8c0aa9e6 (24), 8c0aaa04-8c0aaa36 (26), 8c0aaa3e-8c0aaaa0 (50), 8c0aacd0-8c0aacd6 (4), 8c0aad02-8c0aad2a (21) and 3 more
 
-### selCursorInputC (`8C0A9BC0`, 1814 bytes, `src/gen_iu.c`)
-- equivalent on 18 development and 18 holdout cases, in `tests/gen_iu/selCursorInputC.json`
+### selCursorInputC (`8C0A9BC0`, 1814 bytes, `src/gen_ai.c`)
+- equivalent on 22 development and 22 holdout cases, in `tests/gen_ai/selCursorInputC.json`
 - hand: search
 - hand: search
 - hand: search
@@ -96429,6 +96469,10 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - hand: search
 - hand: search
 - hand: search
+- hand: right onto two taken cells, row 0
+- hand: left onto two taken cells, row 0
+- hand: right onto two taken cells, row 1
+- hand: left onto two taken cells, row 1
 - hand: search
 - hand: search
 - hand: search
@@ -96447,7 +96491,12 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - hand: search
 - hand: search
 - hand: search
-- the cases run 437 of 835 instructions
+- hand: right with every other cell of row 0 taken
+- hand: left with every other cell of row 0 taken
+- hand: right with every other cell of row 1 taken
+- hand: left with every other cell of row 1 taken
+- the cases run 608 of 846 instructions
+- not run: 8c0a9c44-8c0a9c46 (2), 8c0a9c90-8c0a9c92 (2), 8c0a9cac-8c0a9cae (2), 8c0a9d0a-8c0a9d12 (5), 8c0a9d2e-8c0a9d36 (5), 8c0a9d7e-8c0a9d86 (5), 8c0a9da2-8c0a9daa (5), 8c0a9ff0-8c0a9ffa (6) and 7 more
 
 ### selCursorPlace (`8C0A675A`, 120 bytes, `src/gen_w.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_w/selCursorPlace.json`
@@ -104826,16 +104875,6 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 124
 - the cases run 67 of 67 instructions
 
-### game_strlen (`8C0FEFB8`, 16 bytes, `sdk/runtime/sdk_c_2_runtime.c`)
-- equivalent on 3 development and 3 holdout cases, in `tests/sdk_c_2_runtime/game_strlen.json`
-- empty
-- one
-- word
-- long
-- high bytes
-- two
-- the cases run 8 of 8 instructions
-
 ### strmBgmFadeOut (`8C0D6D00`, 84 bytes, `src/gen_hj.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_hj/strmBgmFadeOut.json`
 - case 0
@@ -105842,18 +105881,6 @@ Functions whose C behaves like the original on every test case (`tools/sim/equiv
 - case 20
 - case 21
 - the cases run 4 of 4 instructions
-
-### game_strncpy (`8C0FEFC8`, 46 bytes, `sdk/runtime/sdk_e_2_runtime.c`)
-- equivalent on 4 development and 4 holdout cases, in `tests/sdk_e_2_runtime/game_strncpy.json`
-- short src, pads
-- exact fit
-- truncated
-- zero n
-- empty src
-- long
-- n one
-- big pad
-- the cases run 23 of 23 instructions
 
 ### sunMatrixSet (`8C0CF888`, 98 bytes, `src/gen_al.c`)
 - equivalent on 18 development and 18 holdout cases, in `tests/gen_al/sunMatrixSet.json`
